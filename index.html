@@ -166,7 +166,7 @@
             </div>
             <div class="flex items-center space-x-3">
                 <span class="text-xs font-medium bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200">
-                    <i class="fa-regular fa-calendar-days mr-1.5 text-slate-400"></i>Mise à jour 2026
+                    <i class="fa-regular fa-calendar-days mr-1.5 text-slate-400"></i><span id="topbar-last-update">Mise à jour</span>
                 </span>
             </div>
         </header>
@@ -2956,6 +2956,14 @@ Serge Paugam propose une analyse empirique d’envergure des diverses formes d�
         });
 
         window.addEventListener('DOMContentLoaded', () => {
+            const lastUpdateEl = document.getElementById('topbar-last-update');
+            if (lastUpdateEl) {
+                const now = new Date();
+                const mois = now.toLocaleDateString('fr-CA', { month: 'long' });
+                const moisCapitalise = mois.charAt(0).toUpperCase() + mois.slice(1);
+                const annee = now.getFullYear();
+                lastUpdateEl.textContent = `Mise à jour : ${moisCapitalise} ${annee}`;
+            }
             const livresPage = document.getElementById('page-livres');
             if (livresPage) {
                 const count = livresPage.querySelectorAll('.grid > div').length;
