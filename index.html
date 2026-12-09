@@ -96,7 +96,7 @@
             <button onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
                 <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
                 <span class="flex-1 text-left">Livres</span>
-                <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">12</span>
+                <span id="sidebar-livres-count" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">12</span>
             </button>
 
 <button onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
@@ -310,7 +310,7 @@ Serge Paugam propose une analyse empirique d’envergure des diverses formes d�
                     </div>
                     <div class="hidden sm:flex items-center space-x-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
                         <i class="fa-solid fa-book-open text-ulaval-red"></i>
-                        <span>12 publications répertoriées</span>
+                        <span id="livres-publications-count">12 publications répertoriées</span>
                     </div>
                 </div>
 
@@ -2835,19 +2835,19 @@ Serge Paugam propose une analyse empirique d’envergure des diverses formes d�
                         </div>
 
                         <!-- Grille de photos -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
-                            <div class="space-y-1.5">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 py-2">
+                            <div class="md:col-span-4 space-y-1.5">
                                 <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                                    <a href="https://lasocietedesdix.wordpress.com/wp-content/uploads/2026/09/image-3.png" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://societedesdix.com/wp-content/uploads/2026/09/image-3.png" alt="Simon Langlois et le Grand chef Picard" class="w-full h-auto object-cover hover:opacity-95 transition"/>
+                                    <a href="https://lh3.googleusercontent.com/d/11k8EhTo1ktfQFfe31t_78Gchvnoj_stW" target="_blank" rel="noopener noreferrer">
+                                        <img src="https://lh3.googleusercontent.com/d/11k8EhTo1ktfQFfe31t_78Gchvnoj_stW" alt="Simon Langlois et le Grand chef Picard" class="w-full h-auto object-cover hover:opacity-95 transition"/>
                                     </a>
                                 </div>
                                 <p class="text-xs text-slate-500 italic">Simon Langlois et le Grand chef Picard analysent la toponomie autochtone sur une carte de Vaugondy (1755). (Crédit photo : Constance Martel)</p>
                             </div>
-                            <div class="space-y-1.5">
+                            <div class="md:col-span-8 space-y-1.5">
                                 <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                                    <a href="https://lasocietedesdix.wordpress.com/wp-content/uploads/2026/09/simon-wendat-02.jpeg" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://societedesdix.com/wp-content/uploads/2026/09/simon-wendat-02.jpeg" alt="Remise de la rame Onquata" class="w-full h-auto object-cover hover:opacity-95 transition"/>
+                                    <a href="https://lh3.googleusercontent.com/d/1-bZFL4sYsut2h11vZmG3GAuUuS-ubDV9" target="_blank" rel="noopener noreferrer">
+                                        <img src="https://lh3.googleusercontent.com/d/1-bZFL4sYsut2h11vZmG3GAuUuS-ubDV9" alt="Remise de la rame Onquata" class="w-full h-auto object-cover hover:opacity-95 transition"/>
                                     </a>
                                 </div>
                                 <p class="text-xs text-slate-500 italic">Remise de la rame Onquata avec Émilie Godin-Morneau, Simon Langlois, Pierre Picard, Raphael Boney et Claude Picard. (Crédit photo : Constance Martel)</p>
@@ -2956,6 +2956,18 @@ Serge Paugam propose une analyse empirique d’envergure des diverses formes d�
         });
 
         window.addEventListener('DOMContentLoaded', () => {
+            const livresPage = document.getElementById('page-livres');
+            if (livresPage) {
+                const count = livresPage.querySelectorAll('.grid > div').length;
+                const headerCounter = document.getElementById('livres-publications-count');
+                if (headerCounter) {
+                    headerCounter.textContent = `${count} publication${count > 1 ? 's' : ''} répertoriée${count > 1 ? 's' : ''}`;
+                }
+                const sidebarCounter = document.getElementById('sidebar-livres-count');
+                if (sidebarCounter) {
+                    sidebarCounter.textContent = count;
+                }
+            }
             switchTab('accueil');
         });
     </script>
