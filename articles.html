@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Langlois, Ph.D. - Professeur émérite, Sociologie | Université Laval</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather pour un look académique soigné -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        ulaval: {
+                            red: '#8A151B',
+                            darkred: '#650F13',
+                            gold: '#C5A059',
+                            light: '#F8F9FA',
+                            card: '#FFFFFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .academic-serif {
+            font-family: 'Merriweather', serif;
+        }
+        /* Custom scrollbar pour la barre latérale et le contenu */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-full overflow-hidden flex flex-col">
+
+    <!-- Zone principale -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- Barre supérieure fixe (Top Bar) -->
+        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between shadow-xs z-30 shrink-0 relative">
+            
+            <!-- Portion gauche : Bouton MENU déployable + Photo + Identité -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                
+                <!-- Bouton MENU déployable -->
+                <div class="relative" id="menu-dropdown-wrapper">
+                    <button id="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="dropdown-menu" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase px-3.5 py-2.5 rounded-lg shadow-xs transition focus:outline-none focus:ring-2 focus:ring-ulaval-red/50">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                        <span>MENU</span>
+                        <i id="menu-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
+
+                    <!-- Panneau déployable contenant tous les éléments de l'ancienne sidebar -->
+                    <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-80 max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex-col">
+                        
+                        <!-- Menu de navigation principal -->
+                        <nav class="px-4 py-4 space-y-1.5">
+                            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Navigation académique</p>
+                            
+                            <button onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-house"></i></span>
+                                <a href="https://simonlangloissociologue.com"><span class="flex-1 text-left">Accueil/ Profil</span></a>
+                            </button>
+
+                            <button onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
+                               <a href="https://simonlangloissociologue.com/livres.html"><span class="flex-1 text-left">Livres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all bg-slate-900 text-white shadow-xs group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-file-lines"></i></span>
+                                <a href="https://simonlangloissociologue.com/articles.html"><span class="flex-1 text-left">Articles</span></a>
+                            </button>
+
+                            <button onclick="switchTab('chapitres')" data-tab="chapitres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bookmark"></i></span>
+                                <a href="https://simonlangloissociologue.com/chapitres.html"><span class="flex-1 text-left">Chapitres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('comptes-rendus')" data-tab="comptes-rendus" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-feather"></i></span>
+                                <a href="https://simonlangloissociologue.com/comptes-rendus.html"><span class="flex-1 text-left">Comptes-rendus</span></a>
+                            </button>
+
+
+                            <button onclick="switchTab('nouvelles')" data-tab="nouvelles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bullhorn"></i></span>
+                                <a href="https://simonlangloissociologue.com/nouvelles.html"><span class="flex-1 text-left">Nouvelles</span></a>
+                            </button>
+                        </nav>
+
+                        <!-- Section Bio / Expertise -->
+                        <div class="px-5 py-3.5 mx-4 my-1 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed text-center">
+                            Expert en sociologie du changement social, stratification et modes de vie. Auteur de multiples ouvrages sur la société québécoise et la comparaison internationale. Lauréat de la Médaille de l'Assemblée nationale du Québec.
+                        </div>
+
+                        <!-- Pied du menu : Logo Université Laval & Coordonnées -->
+                        <div class="p-4 mt-2 border-t border-slate-100 bg-slate-50/50 text-center space-y-2.5 rounded-b-2xl">
+                            <div class="flex items-center justify-center space-x-2">
+                                <div class="bg-ulaval-red text-white font-serif font-bold text-xs px-2 py-1 rounded shadow-sm">UL</div>
+                                <span class="text-xs font-bold tracking-tight text-slate-900 uppercase">Université Laval</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 space-y-1">
+                                <p><i class="fa-solid fa-envelope mr-1.5 text-slate-400"></i><a href="mailto:simon.langlois@soc.ulaval.ca" class="hover:underline text-slate-700 font-medium">simon.langlois@soc.ulaval.ca</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photographie et Titre (repris de l'ancienne sidebar) -->
+                <a href="https://simonlangloissociologue.com/" class="flex items-center space-x-3 hover:opacity-85 transition">
+                    <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-sm border-2 border-slate-200 shrink-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/simonlanglois/main/Langlois-Simon-Wiki.jpg" title="[Photo en Creative Commons]"
+                             alt="Simon Langlois" 
+                             class="w-full h-full object-cover object-center"
+                             onerror="this.src='https://placehold.co/150x150/e2e8f0/475569?text=SL'">
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-tight">SIMON LANGLOIS, <span class="text-slate-600 font-semibold text-xs sm:text-sm">Ph.D.</span></h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-ulaval-red uppercase tracking-wider mt-0.5">Professeur émérite, ULaval</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Portion droite : Date de mise à jour -->
+            <div class="flex items-center space-x-3">
+                <span class="text-xs font-medium bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200">
+                    <i class="fa-regular fa-calendar-days mr-1.5 text-slate-400"></i><span id="topbar-last-update">Mise à jour</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Zone d'affichage dynamique (vidée pour servir de frame) -->
+        <div id="content-container" class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-100/70">
+            <!-- SECTION : ARTICLES SCIENTIFIQUES -->
+            <div id="page-articles" class="space-y-8 max-w-5xl mx-auto">
+                
+                <!-- En-tête de section -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Production de recherche</span>
+                        <h3 class="text-2xl font-bold text-slate-900 academic-serif mt-1">Articles scientifiques et revues à comité de lecture</h3>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs text-slate-600 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                        <i class="fa-solid fa-file-lines text-ulaval-red text-base"></i>
+                        <div>
+                            <span class="font-bold text-slate-900">Intégrale officielle</span>
+                            <p class="text-[11px] text-slate-500">Classés par année (2026 - 1977)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteneur par année -->
+                <div class="space-y-6">
+
+                    <!-- Bloc 2026 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2026
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">1 article</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+<a href="https://www.researchgate.net/publication/404840885_La_societe_democratique_de_participation_selon_Gerald_Fortin" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">La société démocratique de participation selon Gérald Fortin</a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 79, 2026 : 87-118.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2025 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2025
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">6 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://shs.cairn.info/revue-l-annee-sociologique-2025-2-page-235?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Commentaire sur <em>L’attachement social</em> de Serge Paugam » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">L’Année sociologique</span>, volume 75, numéro 2, 2025 : 235-245.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://utppublishing.com/doi/abs/10.3138/ttr.46.2.29?utm_source=photosociete" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Sociology of relativism according to Raymond Boudon » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review / La revue Tocqueville</span>, volume XLVI, numéro 2, 2025 : 29-54.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://utppublishing.com/doi/full/10.3138/ttr.46.2.141" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Raymond Boudon. A scientific and classical sociologist » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review / La revue Tocqueville</span>, volume XLVI, numéro 2, 2025 : 141-150.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://utppublishing.com/doi/full/10.3138/ttr.46.2.7/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « In tribute to Raymond Boudon. Introduction » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé), <span class="text-ulaval-red font-semibold">The Tocqueville Review / La revue Tocqueville</span>, volume XLVI, numéro 2, 2025 : 7-15.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://journals.openedition.org/ress/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Émile Durkheim, théoricien de la stratification sociale et précurseur de l’approche par les microclasses » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Revue européenne des sciences sociales</span>, volume 63, numéro 1, 2025 : 99-125.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <span class="text-slate-900">« L’enquête Tremblay-Fortin sur les conditions de vie des familles salariées de 1959. Un tournant dans l’histoire des sciences sociales »</span>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 78, 2025 : 60-85.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2024 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2024
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">1 article</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100">
+                            <article class="pt-2 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/rs/2024-rs09821/1115921ar/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Mon parcours dans la recherche de savoirs fondés en sociologie » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, numéro Hors-série, 2024 : 161-172.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2023 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2023
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">1 article</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100">
+                            <article class="pt-2 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/cdd/2023-n77-cdd07977/1099192ar/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Immigration et classes sociales au Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 77, 2023 : 71-83.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2022 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2022
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <span class="text-slate-900">« La sociologie de la littérature selon Jean-Charles Falardeau »</span>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 76, 2022 : 82-101.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <span class="text-slate-900">« Andrée Fortin, sociologue prolifique et intellectuelle engagée »</span>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, volume LXIII, 1-2, 2022 : 287-297.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2021 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2021
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/cdd/2023-n77-cdd07977/1099192ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La stratification sociale de la société québécoise, revisitée et mise à jour 1971-2016 » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 75, 2021 : 149-200.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://utppublishing.com/doi/abs/10.3138/ttr.42.1.53" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation marchande, bien-être et différenciation sociale » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XLII, numéro 1, 2021 : 55-74.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2019 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2019
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">3 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/multiculturalisme-a-la-lumiere-de-la-sociologie-de-boudon.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Le multiculturalisme à la lumière de la sociologie de Raymond Boudon » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Revue européenne des sciences sociales, vol. 57, n° 1, Genève : Librairie Droz.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/consommation-marchande-bien-etre-et-differenciation-2021.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Représentations sociales de la pauvreté et des inégalités au Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec David Gaudreault), <span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, Volume XL, numéro 2, 2019 : 429-458.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/falardeau-et-conseil-des-arts.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Jean-Charles Falardeau et la création du Conseil des arts du Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 73, 2019 : 85-132.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2017 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2017
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/convergence-des-consommations-entre-classes-socioeconomiques-et-contraintes.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Convergence des consommations entre classes socioéconomiques et contraintes non monétaires au Canada » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Julien Bolaert et François Gardes), <span class="text-ulaval-red font-semibold">L’Actualité économique</span>, volume 93, numéro 4, décembre 2017 : 497-529.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://id.erudit.org/iderudit/1045200ar" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les aspirations des familles québécoises, 1959-2013 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 71, 2017 : 203-218.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2016 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2016
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://id.erudit.org/iderudit/1038749ar" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Stratification et classes sociales à Montréal, 1991-2011 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 70, 2016 : 237-265.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://muse.jhu.edu/article/647047" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Contrasting sentiment of social justice in France and Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé et Maxime Parodi), <span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume 37, numéro 2, 2016 : 13-34.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2015 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2015
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">3 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://sociologievisuelle.online/sociologie-visuelle-la-revue/plan-rapproche/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La sociologie visuelle, nouveau champ de la discipline » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Éds. Georges Vignaux et Pierre Fraser, in <em>Sociologie Visuelle</em>, vol. 1, n° 2 [Plan rapproché], 2<sup>e</sup> édition, Paris : Éditions Photo|Société, pp. 12-13.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://id.erudit.org/iderudit/1035605ar" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La nouvelle stratification sociale de la société québécoise, 1971 à 2011 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 69, 2015 : 341-370.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://muse.jhu.edu/article/610755" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Theodore Caplow (1920-2015). In memoriam » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Olivier Zunc), <span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XXXVI numéro 2, 2015 : 13-15.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2014 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2014
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">5 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/prc3a9sentation-sociologie-du-bien-c3aatre.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Présentation Sociologie du bien-être » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé), <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, numéro spécial sur <em>La sociologie du bien-être</em>, 64, 2, 2014 : 261-271.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.cairn.info/resume.php?ID_ARTICLE=ANSO_142_0389" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Bonheur, bien-être et sentiment de justice » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dir. en collaboration avec Michel Forsé, <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, numéro spécial sur <em>La sociologie du bien-être</em>, 64, 2, 2014 : 389-420.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.eve.coop/?a=214" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « L’indice de Palma, nouvelle mesure des inégalités au Québec et au Canada » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Mathieu Lizotte), <span class="text-ulaval-red font-semibold">Revue Vie Economique</span>, volume 6, numéro 1, 2014 : 15-21.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/cdd/2014/v/n68/1029296ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La mobilité sociale subjective au Québec » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 68, 2014 : 287-300.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://cerberus.enap.ca/Telescope/docs/Index/Actes/Tel_hs_2014_Langlois.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Recherche universitaire et administration publique : les défis d’une collaboration » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Télescope. Revue d’analyse comparée en administration publique</span>, Québec, 2014 : 45-52.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2013 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2013
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/rc3a9publicanisme-multiculturalisme-et-laicitc3a9-presentation.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Républicanisme, multiculturalisme et laïcité. Présentation » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Guy Laforest), <span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XXXIV, numéro 1, 2013 : 11-16.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/in-memoriam-boudon-ttr-2013.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « In memoriam. Raymond Boudon (1934-2013) » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé), <span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XXXIV, numéro 1, 2013 : 5-9.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2012 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2012
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/09/la-consommation-des-classes-moyennes.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation. La frustration au quotidien » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Régis Bigot) dans <em>Constructif</em>, Numéro spécial <em>Radiographie des classes moyennes</em>, numéro 33, 2012 : 54-57.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/cdd/2012/v/n66/1015075ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Jean-Charles Falardeau. Sociologue et précurseur de la Révolution tranquille » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 66, 2012 : 201-268.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2011 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2011
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">6 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.cms.fss.ulaval.ca/upload/soc/fichiers/consommation_et_privation_au_sein_des_classes_moyennes_au_canada_et_en_france.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation et privation au sein des classes moyennes au Canada et en France » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Régis Bigot), <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, volume 61, numéro 1, 2011 : 21-46.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/introduction-socio-de-la-consommation.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Introduction. Sociologie de la consommation » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Numéro spécial de <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, volume 61, numéro 1, 2011 : 11-19.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://journals.library.ualberta.ca/cjs/index.php/cjs/article/viewFile/11798/9025" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Review Essay. John Porter. A life in Sociology » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Canadian Journal of Sociology</span>, 36, 3, 2011 : 229-240.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/cdd/2011/v/n65/1007779ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La grande mutation des professions au Québec 1971-2006 » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Les Cahiers des Dix</span>, numéro 65, 2011 : 283-303.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/06/in-memoriam-bernard-1.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « In memoriam Paul Bernard 1945-2011 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(2011)</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/consommation-et-privation-au-sein-des-classes-moyennes-au-canada-et-en-france.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation et privation au sein des classes moyennes au Canada et en France » (Rediffusion) <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Régis Bigot), <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, volume 61, numéro 1, 2011 : 21-46.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2010 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2010
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">3 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/cdd/2009/v/n63/039920ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Loisir, culture, villégiature et tourisme dans les budgets des ménages québécois, 1969-2006 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans <em>Les cahiers des Dix</em>, numéro 63, Québec, Les éditions Laliberté, 2010 : pp. 279-306.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/cdd/2010/v/n64/045790ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Mutation des classes moyennes au Québec entre 1982 et 2008 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans <em>Les cahiers des Dix</em>, numéro 63, Québec, Les éditions Laliberté, 2010 : pp. 121-143.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/2010/v51/n3/045425ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Pauvreté et convergence des structures de consommation entre classes socioéconomiques au Québec, 1969-2006 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec François Gardes et Sami Bibi), <span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, LI, numéro 3, 2010 : 343-364.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2009 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2009
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">5 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/cdd/2008/v/n62/038125ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Budgets de famille et genres de vie au Québec dans la seconde moitié du XX<sup>e</sup> siècle » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans <em>Les cahiers des DIX</em>, numéro 62, Québec, Les éditions Laliberté, 2009 : 195-231.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.cms.fss.ulaval.ca/upload/soc/fichiers/sociologie_du_canada_francais_s.l..pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Sociologie du Canada français » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, L, 2, 2009 : 119-137.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.cms.fss.ulaval.ca/upload/soc/fichiers/social_cohesion_in_canada_s.l..pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Social cohesion in Canada » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Barry Ferguson et Lance W. Roberts), <span class="text-ulaval-red font-semibold">The Tocqueville Review – La revue Tocqueville</span>, XXX, 2, 2009 : 69-101.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/2009/v50/n3/039063ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Pour les cinquante ans de Recherches sociographiques » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Recherches sociographiques, 2009.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://muse.jhu.edu/login?auth=0&amp;type=summary&amp;url=/journals/tocqueville_reviewla_revue_tocqueville/v030/30.2.forse01.html" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Présentation: Études théoriques et empiriques sur la cohésion sociale » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé), <span class="text-ulaval-red font-semibold">The Tocqueville Review – La revue Tocqueville</span>, XXX, 2, 2009 : 7-8.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2008 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2008
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">2 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/cdd/2007/v/n61/039157ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Sociologie de la ville de Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Les Cahiers des DIX</em>, Québec, Les éditions Laliberté, 2008 : 193-213.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2016/02/trente-ans-de-sociologie-en-france-s-l.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Trente ans de sociologie en France » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Commentaire</em>, printemps 2008, numéro 120 : 349-359.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2006 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2006
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">1 article</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100">
+                            <article class="pt-2 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/alexis-de-tocqueville-un-sociologue-au-bas-canada.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Alexis de Tocqueville : un sociologue au Bas-Canada » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XXVII, numéro 2, 2006 : 552-573.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2005 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2005
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">4 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/fernand-dumont-1927-97-amer-philosopher.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Dumont, Fernand 1927-1997 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans Massimo Borlandi, Raymond Boudon, Mohamed Cherkaoui et Bernard Valade (dirs), <em>Dictionnaire de la pensée sociologique</em>, Paris, PUF, 2005 : 192-193.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/consommation-dictionnaire-de-sociologie.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans Massimo Borlandi et al. (dirs), <em>Dictionnaire de la pensée sociologique</em>, Paris, PUF, 2005 : 128-132.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/relations-sociales.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Relations sociales » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans Massimo Borlandi et al. (dirs), <em>Dictionnaire de la pensée sociologique</em>, Paris, PUF, 2005 : 595-597.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/fernand-dumont-dict-de-sociologie1.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Dumont, Fernand (1927-1997) » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans John R. Shook (ed.), <em>The Dictionary of Modern American Philosophers</em>, Tome II, Bristol, Thoemmes, 2005 : 677-680.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2004 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2004
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">5 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/un-sic3a8cle-de-conflits-de-travail.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Un siècle de conflits de travail » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Le Cahier de l’ACSALF</em>, 1, 1, avril 2004 : 11-12.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/de-l_habitant-au-producteur-agricole.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « De l’habitant au producteur agricole » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Le Cahier de l’ACSALF</em>, 1, 1, avril 2004 : 10-11.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/des-annales-de-ste-anne-c3a0-la-presse.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Des Annales de Sainte-Anne à La Presse, ou le décalage entre comportements et institutions » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Le Cahier de l’ACSALF</em>, 1, 1, avril 2004 : 9-10.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/plusieurs-vagues-d_immigration.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Plusieurs vagues d’immigration internationale au Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Le Cahier de l’ACSALF</em>, 1, 1, avril 2004 : 8-9.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/migration-des-anglophones.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La migration des anglophones en dehors du Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Le Cahier de l’ACSALF</em>, 1, 1, avril 2004 : 7-8.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2003 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2003
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">4 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/la-pauvretc3a9-en-france-et-au-quc3a9bec.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La pauvreté en France et au Québec : une comparaison à l’aide de l’indice multidimensionnel de pauvreté-richesse » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec François Gardes), <em>Santé, société et solidarité</em>, 1, 2003 : 181-189.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/lsp/2003/v/n49/007905ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Quatre décennies d’études sur la stratification sociale au Québec et au Canada : tendances et illustrations » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Lien social et Politiques</span>, numéro spécial « Des sociétés sans classes? », printemps 2003, numéro 49 : 45-70.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/refundacion-de-la-nacion.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Refundacion de la nacion de Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Revista Fuentes Humanisticas</em>, 27, Septembre 2003 : 3-25.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/socsoc/2003/v35/n1/008518ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Structures de la consommation au Canada. Perspectives transversales et longitudinales » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Sociologie et Sociétés</span>, XXXV, 1, printemps 2003 : 221-242.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2002 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2002
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">3 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/09/prc3a9sentation-voies-nouvelles-de-la-sociologie.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Présentation. Numéro Voies nouvelles de la sociologie » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Michel Forsé), <span class="text-ulaval-red font-semibold">L’Année sociologique</span>, I, 2002 : 7-14.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/06/quebec-society-at-the-dawn-of-the-21st-century.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Quebec society at the dawn of the 21th century » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Journal of Indo-Canadian Studies</em>, vol. 2, n° 2, 2002 : 7-20.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2016/02/nouvelles-orientations-en-sociologie-de-la-consommation-2-s-l.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Nouvelles orientations en sociologie de la consommation » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">L’Année sociologique</span>, numéro 1, 2002 : 83-104.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2001 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2001
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">3 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/l_etat-canadien-une-union-politique-en-redc3a9finition.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « L’État Canadien : une union politique et sociale en redéfinition » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review/La Revue Tocqueville</span>, xxii, 1, 2001 : 75-104.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.cms.fss.ulaval.ca/upload/soc/fichiers/article_avec_hiller_best_books.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « The most important books/articles in Canadian Sociology in the Twentieth Century : A Report » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Harry Hiller), <span class="text-ulaval-red font-semibold">Canadian Journal of Sociology</span>, 26, 2001 : 513-516.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/06/the-social-sciences-since-1945-a-survey-langlois-2001.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « The social sciences since 1945 : a survey. Answers by 34 social scientists » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, xxii, 2, 2001 : 129-132.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2000 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 2000
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">5 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/09/le-quc3a9bec-socic3a9tc3a9-divisc3a9e-sur-son-avenir.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Le Québec, société divisée sur son avenir » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Tocqueville Review/La revue Tocqueville</span>, volume XXI, numéro 2, 2000 : 89-99.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/09/pauvretc3a9-et-convergence-des-consommation-au-canada.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Pauvreté et convergence des structures de consommation au Canada » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec François Gardes et Patrice Gaubert), <span class="text-ulaval-red font-semibold">Revue canadienne de sociologie et d’anthropologie</span>, 37, 1, 2000 : 1-27.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2016/02/is-separatism-dead-not-quite-yet.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Is separatism dead ? Not quite yet » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Gilles Gagné), <em>Policy Options</em>, juin 2000, 21, 5 : 29-45.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/RS/2000/v41/n3/057392ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Le vote en faveur de la souveraineté du Québec, 1995-2000 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Gilles Gagné), <span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, 41, 3, 2000 : 431-477.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/productive-decade-in-the-tradition-of-sociology.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « A productive decade in the tradition of Canadian Sociology » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Canadian Journal of Sociology</span>, 25, 3, 2000 : 391-397.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 1999-1995 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 1999 - 1995
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">7 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/des-arpents-de-neige-au-quc3a9bec-contemporain-1999.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Des arpents de neige au Québec contemporain » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>ENA-Mensuel</em> (Paris), hors-série, 1999 : 13-21.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/09/fernand-dumont-interprc3a8te-de-la-culture.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Fernand Dumont (1927-1997) interprète de la culture » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">L’Année sociologique</span>, 47, 2, 1997 : 7-13.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/1997/v38/n2/057119ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Gérald Fortin, chercheur, penseur et utopiste » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxxviii, 2, 1997 : 210-213.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/rs/1998-v39-n2-3-rs1603/057205ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Présentation. Québec et Canada : deux références conflictuelles » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Andrée Fortin), <span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxxix, 2-3, 1998 : 207-217.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2016/02/mutacion-de-la-identidad-canadiense.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Mutacion de la identidad canadiense » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Revista Mexicana di Sociologia</em>, 60, 1, 1998 : 91-112.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.sciencedirect.com/science/article/pii/0165176595008039" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Cross-section Versus Time-series Elasticities of Canadian Consumption » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec François Gardes et Didier Richardeau), <em>Economic Letters</em>, Elsevier, 1996, 51 : 169-175.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/ss/1995/v44/n3/706705ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Une nouvelle mesure pour analyser la pauvreté au Québec : l’indice synthétique de pauvreté-richesse » <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec François Gardes), <em>Service social</em>, 44, 3, 1995 : 29-53.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 1994-1990 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 1994 - 1990
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">9 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/quebec-mutation.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Quebec’s Mutation » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Québec Trends</em>, vol. 1, 3, 1994 : 1-2.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/the-language-hurdle.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « The Language Hurdle » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Québec Trends</em>, vol. 1, 4, 1994 : 10.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2016/02/trois-regards-sur-les-generations.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Trois regards sur les générations » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>International Journal of Canadian Studies/Revue internationale d’études canadiennes</em>, hiver 1993 : 201-208.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/mouvements-d_entrc3a9e-et-de-sortie-du-marchc3a9-du-travail.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Mouvements d’entrée et de sortie sur le marché du travail et précarité de l’emploi » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec G. Fréchet et M. Bernier) dans André Turmel (dir.), <em>Chantiers sociologiques et anthropologiques</em>, Montréal, éditions du Méridien, 1993 : 57-79.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://connection.ebscohost.com/c/articles/10066998/distribution-anti-semitism-canada-hasty-erroneous-generalization-by-brym-lenton" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « The distribution of anti-semitism in Canada : A hasty and erroneous generalization by Brym and Lenton » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">The Canadian Journal of Sociology</span>, 17, 2, 1992 : 175-178.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/06/le-canada-vu-par-s-m-lipset-1992.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Le Canada vu par S. M. Lipset » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>La Revue Tocqueville/The Tocqueville Review</em>, xiii, 2, 1992 : 143-147.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://classiques.uqac.ca/contemporains/langlois_simon/culture_rapports_soc_30_ans/culture_rapports_soc_30_ans.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Culture et rapports sociaux : trente ans de changements » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>La revue des bibliothécaires professionnels</em>, 21, 3, hiver 1992 : 4-10.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/ri/1990/v45/n3/050608ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les transitions sur le marché du travail. Perspective longitudinale » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Guy Fréchet et Michel Bernier), <span class="text-ulaval-red font-semibold">Relations industrielles</span>, 47, 1, 1991 : 79-98.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/ri/1990/v45/n3/050608ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Le travail à temps partiel : vers une polarisation de plus en plus nette » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Relations industrielles</span>, 45, 3, 1990 : 548-564.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 1989-1977 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+                            <span class="font-serif font-bold text-base tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-ulaval-gold"></i> 1989 - 1977
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">10 articles</span>
+                        </div>
+                        <div class="p-6 divide-y divide-slate-100 space-y-4">
+                            <article class="pt-2 pb-4 first:pt-0 last:pb-0">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/jean-charles-falardeau-critique.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « [Jean-Charles Falardeau]. Critique social et critique littéraire » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxx, 1, 1989 : 9-12.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/limage-de-lombudsman-de-presse.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « L’image de l’ombudsman de presse dans deux quotidiens canadiens » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Florian Sauvageau), <em>Communication</em>, 10, 2-3, 1989 : 189-210.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/1986/v27/n3/056231ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les Cégeps vingt ans après » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(avec Gary Caldwell), <span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxvii, 3, 1986 : 355-364.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.cubiq.ribg.gouv.qc.ca/in/faces/details.xhtml?id=p%3A%3Ausmarcdef_0000166776&amp;" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les jeunes chercheurs au Québec : un diagnostic » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Questions de culture</em>, 11, 1986 : 169-174.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/RS/1985/v26/n3/056175ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « La science sociale aujourd’hui » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxvi, 3, 1985 : 495-499.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/1984/v25/n2/056093ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « L’impact du double revenu sur la structure des besoins dans les ménages » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xxv, 2, 1984 : 211-265.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2018/08/consommation-et-activitc3a9s-de-loisirs-1984.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Consommation et activités de loisirs au Québec » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><em>Loisirs et société/Leisure and Society</em>, vol. 7, 2, 1984 : 327-350.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/1982/v23/n3/055984ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les aspirations des familles québécoises : 1959 et 1977 » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Dans F. Dumont et Y. Martin (éds) <em>Recherches sociographiques</em>, xxiii, 3, 1982 : 227-252.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.erudit.org/revue/po/1982/v1/n2/040400ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les journalistes des quotidiens québécois et leur métier » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">(en collaboration avec F. Sauvageau), <em>Revue de la Société québécoise de science politique</em>, 2, 1982 : 5-40.</p>
+                            </article>
+                            <article class="pt-4 pb-4">
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/revue/rs/1977/v18/n2/055748ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">
+                                        « Les réseaux personnels et la diffusion des informations sur les emplois » <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium"><span class="text-ulaval-red font-semibold">Recherches sociographiques</span>, xviii, 2, 1977 : 212-245.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Pied de page discret -->
+        <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500 shrink-0">
+            © 2026 Simon Langlois, Ph.D. • Professeur émérite de sociologie, Université Laval. Tous droits réservés.
+        </footer>
+    </main>
+
+    <!-- Script JavaScript pour la gestion interactive des onglets et du menu déployable -->
+    <script>
+        const tabMeta = {
+            'accueil': { title: 'Accueil - Présentation', icon: 'fa-house', subtitle: 'Profil académique et actualités sociologiques' },
+            'livres': { title: 'Livres', icon: 'fa-book', subtitle: 'Monographies et directions d\'ouvrages' },
+            'articles': { title: 'Articles', icon: 'fa-file-lines', subtitle: 'Articles dans des revues scientifiques à comité de lecture' },
+            'chapitres': { title: 'Chapitres', icon: 'fa-bookmark', subtitle: 'Contributions à des ouvrages collectifs' },
+            'comptes-rendus': { title: 'Comptes-rendus', icon: 'fa-feather', subtitle: 'Notes de lecture et critiques d\'ouvrages sociologiques' },
+            'blogue': { title: 'Blogue', icon: 'fa-pen-nib', subtitle: 'Billets d\'opinion et réflexions sociologiques' },
+            'nouvelles': { title: 'Nouvelles', icon: 'fa-bullhorn', subtitle: 'Actualités, conférences et distinctions' }
+        };
+
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const menuChevron = document.getElementById('menu-chevron');
+        const menuWrapper = document.getElementById('menu-dropdown-wrapper');
+
+        function closeDropdownMenu() {
+            if (dropdownMenu) {
+                dropdownMenu.classList.add('hidden');
+                dropdownMenu.classList.remove('flex');
+            }
+            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+            if (menuChevron) menuChevron.classList.remove('rotate-180');
+        }
+
+        function toggleDropdownMenu() {
+            if (!dropdownMenu) return;
+            const isHidden = dropdownMenu.classList.contains('hidden');
+            if (isHidden) {
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+                if (menuChevron) menuChevron.classList.add('rotate-180');
+            } else {
+                closeDropdownMenu();
+            }
+        }
+
+        if (menuToggleBtn) {
+            menuToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleDropdownMenu();
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (menuWrapper && !menuWrapper.contains(e.target)) {
+                closeDropdownMenu();
+            }
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            const targetPage = document.getElementById('page-' + tabId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-xs');
+                btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+                const iconSpan = btn.querySelector('.w-8');
+                if (iconSpan) iconSpan.classList.remove('text-white');
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-xs');
+            }
+
+            const topbarTitle = document.getElementById('topbar-title');
+            const topbarSubtitle = document.getElementById('topbar-subtitle');
+            const topbarIcon = document.getElementById('topbar-icon');
+            if (tabMeta[tabId] && topbarTitle && topbarSubtitle && topbarIcon) {
+                topbarTitle.innerText = tabMeta[tabId].title;
+                topbarSubtitle.innerText = tabMeta[tabId].subtitle;
+                topbarIcon.innerHTML = `<i class="fa-solid ${tabMeta[tabId].icon}"></i>`;
+            }
+
+            closeDropdownMenu();
+
+            const container = document.getElementById('content-container');
+            if (container) container.scrollTop = 0;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const lastUpdateEl = document.getElementById('topbar-last-update');
+            if (lastUpdateEl) {
+                const now = new Date();
+                const mois = now.toLocaleDateString('fr-CA', { month: 'long' });
+                const moisCapitalise = mois.charAt(0).toUpperCase() + mois.slice(1);
+                const annee = now.getFullYear();
+                lastUpdateEl.textContent = `Mise à jour : ${moisCapitalise} ${annee}`;
+            }
+            const livresPage = document.getElementById('page-livres');
+            if (livresPage) {
+                const count = livresPage.querySelectorAll('.grid > div').length;
+                const headerCounter = document.getElementById('livres-publications-count');
+                if (headerCounter) {
+                    headerCounter.textContent = `${count} publication${count > 1 ? 's' : ''} répertoriée${count > 1 ? 's' : ''}`;
+                }
+                const sidebarCounter = document.getElementById('sidebar-livres-count');
+                if (sidebarCounter) {
+                    sidebarCounter.textContent = count;
+                }
+            }
+            switchTab('articles');
+            if (window.innerWidth >= 1024) {
+                toggleDropdownMenu();
+            }
+        });
+    </script>
+
+    <!-- Modal pour l'affichage des PDF -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
+        <div class="bg-white w-full h-full max-w-7xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+                    <h3 id="pdf-modal-title" class="font-serif font-bold text-base tracking-wide">Visionneuse PDF</h3>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a id="pdf-modal-download" href="#" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Ouvrir/Télécharger
+                    </a>
+                    <button onclick="closePdfModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-100 relative">
+                <iframe id="pdf-iframe" src="" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPdfModal(url, title) {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            const downloadBtn = document.getElementById('pdf-modal-download');
+            const titleEl = document.getElementById('pdf-modal-title');
+            
+            iframe.src = url;
+            downloadBtn.href = url;
+            titleEl.innerText = title || 'Document PDF';
+            modal.classList.remove('hidden');
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            iframe.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // Intercepter tous les clics sur les liens .pdf
+        document.addEventListener('click', function(e) {
+            let target = e.target.closest('a');
+            if (target && target.href) {
+                let href = target.getAttribute('href');
+                if (href && (href.toLowerCase().endsWith('.pdf') || href.toLowerCase().includes('.pdf?') || target.innerText.toLowerCase().includes('pdf') || target.innerHTML.toLowerCase().includes('fa-file-pdf'))) {
+                    // Si c'est un lien PDF, on ouvre la modale
+                    e.preventDefault();
+                    openPdfModal(target.href, target.innerText.trim());
+                }
+            }
+        });
+
+        // Fermer la modale avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePdfModal();
+                closeDropdownMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>

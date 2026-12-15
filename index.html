@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Langlois, Ph.D. - Professeur émérite, Sociologie | Université Laval</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather pour un look académique soigné -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        ulaval: {
+                            red: '#8A151B',
+                            darkred: '#650F13',
+                            gold: '#C5A059',
+                            light: '#F8F9FA',
+                            card: '#FFFFFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .academic-serif {
+            font-family: 'Merriweather', serif;
+        }
+        /* Custom scrollbar pour la barre latérale et le contenu */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-full overflow-hidden flex flex-col">
+
+    <!-- Zone principale -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- Barre supérieure fixe (Top Bar) -->
+        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between shadow-xs z-30 shrink-0 relative">
+            
+            <!-- Portion gauche : Bouton MENU déployable + Photo + Identité -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                
+                <!-- Bouton MENU déployable -->
+                <div class="relative" id="menu-dropdown-wrapper">
+                    <button id="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="dropdown-menu" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase px-3.5 py-2.5 rounded-lg shadow-xs transition focus:outline-none focus:ring-2 focus:ring-ulaval-red/50">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                        <span>MENU</span>
+                        <i id="menu-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
+
+                    <!-- Panneau déployable contenant tous les éléments de l'ancienne sidebar -->
+                    <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-80 max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex-col">
+                        
+                        <!-- Menu de navigation principal -->
+                        <nav class="px-4 py-4 space-y-1.5">
+                            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Navigation académique</p>
+                            
+                            <button onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-house"></i></span>
+                                <a href="https://simonlangloissociologue.com"><span class="flex-1 text-left">Accueil/ Profil</span></a>
+                            </button>
+
+                            <button onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
+                               <a href="https://simonlangloissociologue.com/livres.html"><span class="flex-1 text-left">Livres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-file-lines"></i></span>
+                                <a href="https://simonlangloissociologue.com/articles.html"><span class="flex-1 text-left">Articles</span></a>
+                            </button>
+
+                            <button onclick="switchTab('chapitres')" data-tab="chapitres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bookmark"></i></span>
+                                <a href="https://simonlangloissociologue.com/chapitres.html"><span class="flex-1 text-left">Chapitres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('comptes-rendus')" data-tab="comptes-rendus" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-feather"></i></span>
+                                <a href="https://simonlangloissociologue.com/comptes-rendus.html"><span class="flex-1 text-left">Comptes-rendus</span></a>
+                            </button>
+
+
+                            <button onclick="switchTab('nouvelles')" data-tab="nouvelles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bullhorn"></i></span>
+                                <a href="https://simonlangloissociologue.com/nouvelles.html"><span class="flex-1 text-left">Nouvelles</span></a>
+                            </button>
+                        </nav>
+
+                        <!-- Section Bio / Expertise -->
+                        <div class="px-5 py-3.5 mx-4 my-1 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed text-center">
+                            Expert en sociologie du changement social, stratification et modes de vie. Auteur de multiples ouvrages sur la société québécoise et la comparaison internationale. Lauréat de la Médaille de l'Assemblée nationale du Québec.
+                        </div>
+
+                        <!-- Pied du menu : Logo Université Laval & Coordonnées -->
+                        <div class="p-4 mt-2 border-t border-slate-100 bg-slate-50/50 text-center space-y-2.5 rounded-b-2xl">
+                            <div class="flex items-center justify-center space-x-2">
+                                <div class="bg-ulaval-red text-white font-serif font-bold text-xs px-2 py-1 rounded shadow-sm">UL</div>
+                                <span class="text-xs font-bold tracking-tight text-slate-900 uppercase">Université Laval</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 space-y-1">
+                                <p><i class="fa-solid fa-envelope mr-1.5 text-slate-400"></i><a href="mailto:simon.langlois@soc.ulaval.ca" class="hover:underline text-slate-700 font-medium">simon.langlois@soc.ulaval.ca</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photographie et Titre (repris de l'ancienne sidebar) -->
+                <a href="https://simonlangloissociologue.com/" class="flex items-center space-x-3 hover:opacity-85 transition">
+                    <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-sm border-2 border-slate-200 shrink-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/simonlanglois/main/Langlois-Simon-Wiki.jpg" title="[Photo en Creative Commons]"
+                             alt="Simon Langlois" 
+                             class="w-full h-full object-cover object-center"
+                             onerror="this.src='https://placehold.co/150x150/e2e8f0/475569?text=SL'">
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-tight">SIMON LANGLOIS, <span class="text-slate-600 font-semibold text-xs sm:text-sm">Ph.D.</span></h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-ulaval-red uppercase tracking-wider mt-0.5">Professeur émérite, ULaval</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Portion droite : Date de mise à jour -->
+            <div class="flex items-center space-x-3">
+                <span class="text-xs font-medium bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200">
+                    <i class="fa-regular fa-calendar-days mr-1.5 text-slate-400"></i><span id="topbar-last-update">Mise à jour</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Zone d'affichage dynamique (vidée pour servir de frame) -->
+        <div id="content-container" class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-100/70">
+            <!-- SECTION ACCUEIL (INTACTE) -->
+            <div id="page-accueil" class="page-content space-y-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Professeur émérite</span>
+                            <h3 class="text-2xl font-bold text-slate-900 academic-serif mt-2">Simon Langlois (Ph.D.)</h3>
+                        </div>
+                        <div class="text-right text-xs text-slate-500 space-y-1">
+                            <p><i class="fa-solid fa-award text-ulaval-gold mr-1"></i> Membre de la Société royale du Canada</p>
+                            <p><i class="fa-solid fa-landmark text-ulaval-gold mr-1"></i> Membre émérite de la Société des Dix</p>
+                        </div>
+                    </div>
+
+                    <div class="prose max-w-none text-slate-700 space-y-4 text-sm leading-relaxed">
+                        <p>
+                            Né à Montmagny, le professeur <strong>Simon Langlois</strong> a complété ses études doctorales et de recherche à la Sorbonne en 1981 sous la direction du grand sociologue français Raymond Boudon. Figure majeure de la sociologie québécoise, il a consacré sa carrière universitaire à l'Université Laval, où il est aujourd'hui professeur émérite au Département de sociologie. Ses champs de spécialisation couvrent la sociologie du changement social, l'analyse de la stratification sociale, la comparaison internationale des modes de vie, ainsi que l'histoire intellectuelle du Québec. 
+                        </p>
+                        <p>
+                            Simon Langlois est membre du Comité de rédaction des revues scientifiques <em>Social indicators Research</em>, <a href="https://www.soc.ulaval.ca/recherchessociographiques/" target="_blank"><em>Recherches sociographiques</em></a> et <em>La revue Tocqueville/The Tocqueville Review</em>. Il a été auparavant membre du comité de rédaction de plusieurs revues savantes dont <em>L’Année sociologique</em>, <em>Sociologie et sociétés</em>, <em>Québec Studies</em>. Il est président du Conseil scientifique du CREDOC (Paris) depuis 2007. Il est membre émérite de Société des Dix où il a occupé le fauteuil numéro 1 pendant vingt ans. Il a été membre du Conseil d’administration de l’Office québécois de la langue française et président du Comité de suivi de la situation linguistique, 2003-2008. Il a aussi été président de l’Académie des sciences sociales de la Société Royale du Canada, 2013-2015, Président de l’Association canadienne des sociologues et anthropologues de langue française (ACSALF) 1999-2000 ; coordonnateur, Groupe international pour l'analyse comparée du changement social entre 1988 et 2013.
+                        </p>
+                        <p>
+                         <strong>À consulter :</strong> <a href="https://docs.google.com/gview?url=https://raw.githubusercontent.com/sociocamera/simonlanglois/main/Mon_parcours_dans_la_recherche_de_savoirs_fond%C3%A9s_en_sociologie.pdf&embedded=true" onclick="openPdfModal(this.href, this.innerText.trim()); return false;" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Mon parcours dans la recherche de savoirs fondés en sociologie</a>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-ulaval-red uppercase block mb-1">Actuellement</span>
+                            <p class="text-xs text-slate-600">Professeur émérite à l'Université Laval, il est également président en exercice du Conseil scientifique du CREDOC (Paris) et il a été nommé trésorier de la Société Tocqueville en 2026.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-ulaval-red uppercase block mb-1">Prix & Distinctions majeures</span>
+                            <p class="text-xs text-slate-600">Il a reçu plusieurs prix et distinctions dont les Palmes académiques de France (2002), le Prix international en études canadiennes du Gouverneur général du Canada (2012), le prix Outstanding Contribution Award de l’Association canadienne des sociologues (2017), la médaille du couronnement du roi Charles III (mars 2025), ainsi que la « Rame Onquata » décernée par le Grand Chef de la nation Wendat le 28 septembre 2026..</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-ulaval-red uppercase block mb-1">Affiliations</span>
+                            <p class="text-xs text-slate-600">Il a été coordonnateur du groupe international Comparative Charting of Social Change dont les travaux furent publiés par McGill-Queen’s University Press dans une collection dont il fut le directeur. Il a été élu à la Société royale du Canada (2003) et fut président de l’Académie canadienne des sciences sociales de 2013 à 2015.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif flex items-center">
+                            <i class="fa-solid fa-star text-ulaval-gold mr-2.5"></i> Vient de paraître
+                        </h3>
+                        <span class="text-xs text-slate-500">Actualités bibliographiques</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-1 rounded-md">Savoirs sociologiques</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-2 mb-1"><a href="https://www.pulaval.com/livres/sociologie-et-savoirs-fondes" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Savoirs fondés en sociologie</a></h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    La sociologie scientifique s’est imposée en livrant des descriptions validées des phénomènes sociaux, des analyses causales sophistiquées et, surtout, des explications qui emportent une large adhésion. L’opposition entre individu et société est désormais dépassée et les conflits théoriques entre l’individualisme méthodologique et le holisme méthodologique se sont estompés.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span><i class="fa-regular fa-file-lines mr-1"></i> Essai</span>
+                                <span class="font-medium text-slate-700">PUL</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+
+
+
+
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-1 rounded-md">Démocratie</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-2 mb-1"><a href="https://www.researchgate.net/publication/404840885_La_societe_democratique_de_participation_selon_Gerald_Fortin" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">La société démocratique de participation selon Gérald Fortin</a></h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Une analyse critique approfondie de la vision pionnière de Gérald Fortin sur le développement communautaire, l'urbanisme social et la participation citoyenne au Québec.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span><i class="fa-regular fa-file-lines mr-1"></i> Essai critique</span>
+                                <span class="font-medium text-slate-700">Cahier des Dix, n° 79</span>
+                            </div>
+                        </div>
+
+
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-1 rounded-md">Commentaire & Analyse</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-2 mb-1"><a href="https://shs.cairn.info/revue-l-annee-sociologique-2025-2-page-235?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">L'attachement social de Serge Paugam : Regard sociologique</a></h4>
+ <p class="text-xs text-slate-600 leading-relaxed">
+Serge Paugam propose une analyse empirique d’envergure des diverses formes d’attachement de l’individu aux groupes et à la société, ainsi qu’un cadre théorique susceptible de les expliquer en prolongement de la pensée d’Émile Durkheim. Son ouvrage n’est cependant pas sans soulever d’importantes questions sur l’explication sociologique de l’attachement à la société.                                </p>
+
+
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span><i class="fa-regular fa-file-lines mr-1"></i> Note de lecture</span>
+                                <span class="font-medium text-slate-700">L'année Sociologique, vol. 75</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif flex items-center">
+                            <i class="fa-solid fa-newspaper text-ulaval-gold mr-2.5"></i> Débats et Médias (Le Devoir)
+                        </h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                        <div class="border-b border-slate-100 pb-4">
+                            <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
+                            <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/1006760/pouvoir-emporte-droit?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Le pouvoir l’emporte sur le droit</a></h4>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Analyse de l’échec des négociations tarifaires entre le Canada et les États-Unis sous l’angle de Thucydide. Lorsque les États sont inégaux, le pouvoir l’emporte sur le droit. Toutefois, l’histoire et la philosophie enseignent que cette domination comporte des limites.
+                            </p>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
+                            <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/939747/baby-boom-annees-apres-guerre-revolution-tranquille?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Baby-boom, Révolution tranquille et héritage des génération</a></h4>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Cette analyse souligne la mobilité sociale ascendante des femmes et leur émancipation face aux normes traditionnelles, tout en distinguant la « génération lyrique » (1945-1955), marquée par l’optimisme, des cohortes suivantes (1955-1965), confrontées à d’importantes difficultés économiques.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pied de page discret -->
+        <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500 shrink-0">
+            © 2026 Simon Langlois, Ph.D. • Professeur émérite de sociologie, Université Laval. Tous droits réservés.
+        </footer>
+    </main>
+
+    <!-- Script JavaScript pour la gestion interactive des onglets et du menu déployable -->
+    <script>
+        const tabMeta = {
+            'accueil': { title: 'Accueil - Présentation', icon: 'fa-house', subtitle: 'Profil académique et actualités sociologiques' },
+            'livres': { title: 'Livres', icon: 'fa-book', subtitle: 'Monographies et directions d\'ouvrages' },
+            'articles': { title: 'Articles', icon: 'fa-file-lines', subtitle: 'Articles dans des revues scientifiques à comité de lecture' },
+            'chapitres': { title: 'Chapitres', icon: 'fa-bookmark', subtitle: 'Contributions à des ouvrages collectifs' },
+            'comptes-rendus': { title: 'Comptes-rendus', icon: 'fa-feather', subtitle: 'Notes de lecture et critiques d\'ouvrages sociologiques' },
+            'blogue': { title: 'Blogue', icon: 'fa-pen-nib', subtitle: 'Billets d\'opinion et réflexions sociologiques' },
+            'nouvelles': { title: 'Nouvelles', icon: 'fa-bullhorn', subtitle: 'Actualités, conférences et distinctions' }
+        };
+
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const menuChevron = document.getElementById('menu-chevron');
+        const menuWrapper = document.getElementById('menu-dropdown-wrapper');
+
+        function closeDropdownMenu() {
+            if (dropdownMenu) {
+                dropdownMenu.classList.add('hidden');
+                dropdownMenu.classList.remove('flex');
+            }
+            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+            if (menuChevron) menuChevron.classList.remove('rotate-180');
+        }
+
+        function toggleDropdownMenu() {
+            if (!dropdownMenu) return;
+            const isHidden = dropdownMenu.classList.contains('hidden');
+            if (isHidden) {
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+                if (menuChevron) menuChevron.classList.add('rotate-180');
+            } else {
+                closeDropdownMenu();
+            }
+        }
+
+        if (menuToggleBtn) {
+            menuToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleDropdownMenu();
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (menuWrapper && !menuWrapper.contains(e.target)) {
+                closeDropdownMenu();
+            }
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            const targetPage = document.getElementById('page-' + tabId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-xs');
+                btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+                const iconSpan = btn.querySelector('.w-8');
+                if (iconSpan) iconSpan.classList.remove('text-white');
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-xs');
+            }
+
+            const topbarTitle = document.getElementById('topbar-title');
+            const topbarSubtitle = document.getElementById('topbar-subtitle');
+            const topbarIcon = document.getElementById('topbar-icon');
+            if (tabMeta[tabId] && topbarTitle && topbarSubtitle && topbarIcon) {
+                topbarTitle.innerText = tabMeta[tabId].title;
+                topbarSubtitle.innerText = tabMeta[tabId].subtitle;
+                topbarIcon.innerHTML = `<i class="fa-solid ${tabMeta[tabId].icon}"></i>`;
+            }
+
+            closeDropdownMenu();
+
+            const container = document.getElementById('content-container');
+            if (container) container.scrollTop = 0;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const lastUpdateEl = document.getElementById('topbar-last-update');
+            if (lastUpdateEl) {
+                const now = new Date();
+                const mois = now.toLocaleDateString('fr-CA', { month: 'long' });
+                const moisCapitalise = mois.charAt(0).toUpperCase() + mois.slice(1);
+                const annee = now.getFullYear();
+                lastUpdateEl.textContent = `Mise à jour : ${moisCapitalise} ${annee}`;
+            }
+            const livresPage = document.getElementById('page-livres');
+            if (livresPage) {
+                const count = livresPage.querySelectorAll('.grid > div').length;
+                const headerCounter = document.getElementById('livres-publications-count');
+                if (headerCounter) {
+                    headerCounter.textContent = `${count} publication${count > 1 ? 's' : ''} répertoriée${count > 1 ? 's' : ''}`;
+                }
+                const sidebarCounter = document.getElementById('sidebar-livres-count');
+                if (sidebarCounter) {
+                    sidebarCounter.textContent = count;
+                }
+            }
+            switchTab('accueil');
+            if (window.innerWidth >= 1024) {
+                toggleDropdownMenu();
+            }
+        });
+    </script>
+
+    <!-- Modal pour l'affichage des PDF -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
+        <div class="bg-white w-full h-full max-w-7xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+                    <h3 id="pdf-modal-title" class="font-serif font-bold text-base tracking-wide">Visionneuse PDF</h3>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a id="pdf-modal-download" href="#" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Ouvrir/Télécharger
+                    </a>
+                    <button onclick="closePdfModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-100 relative">
+                <iframe id="pdf-iframe" src="" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPdfModal(url, title) {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            const downloadBtn = document.getElementById('pdf-modal-download');
+            const titleEl = document.getElementById('pdf-modal-title');
+            
+            iframe.src = url;
+            downloadBtn.href = url;
+            titleEl.innerText = title || 'Document PDF';
+            modal.classList.remove('hidden');
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            iframe.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // Intercepter tous les clics sur les liens .pdf
+        document.addEventListener('click', function(e) {
+            let target = e.target.closest('a');
+            if (target && target.href) {
+                let href = target.getAttribute('href');
+                if (href && (href.toLowerCase().endsWith('.pdf') || href.toLowerCase().includes('.pdf?') || target.innerText.toLowerCase().includes('pdf') || target.innerHTML.toLowerCase().includes('fa-file-pdf'))) {
+                    // Si c'est un lien PDF, on ouvre la modale
+                    e.preventDefault();
+                    openPdfModal(target.href, target.innerText.trim());
+                }
+            }
+        });
+
+        // Fermer la modale avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePdfModal();
+                closeDropdownMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>

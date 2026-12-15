@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Langlois, Ph.D. - Professeur émérite, Sociologie | Université Laval</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather pour un look académique soigné -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        ulaval: {
+                            red: '#8A151B',
+                            darkred: '#650F13',
+                            gold: '#C5A059',
+                            light: '#F8F9FA',
+                            card: '#FFFFFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .academic-serif {
+            font-family: 'Merriweather', serif;
+        }
+        /* Custom scrollbar pour la barre latérale et le contenu */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-full overflow-hidden flex flex-col">
+
+    <!-- Zone principale -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- Barre supérieure fixe (Top Bar) -->
+        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between shadow-xs z-30 shrink-0 relative">
+            
+            <!-- Portion gauche : Bouton MENU déployable + Photo + Identité -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                
+                <!-- Bouton MENU déployable -->
+                <div class="relative" id="menu-dropdown-wrapper">
+                    <button id="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="dropdown-menu" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase px-3.5 py-2.5 rounded-lg shadow-xs transition focus:outline-none focus:ring-2 focus:ring-ulaval-red/50">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                        <span>MENU</span>
+                        <i id="menu-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
+
+                    <!-- Panneau déployable contenant tous les éléments de l'ancienne sidebar -->
+                    <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-80 max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex-col">
+                        
+                        <!-- Menu de navigation principal -->
+                        <nav class="px-4 py-4 space-y-1.5">
+                            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Navigation académique</p>
+                            
+                            <button onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-house"></i></span>
+                                <a href="https://simonlangloissociologue.com"><span class="flex-1 text-left">Accueil/ Profil</span></a>
+                            </button>
+
+                            <button onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
+                               <a href="https://simonlangloissociologue.com/livres.html"><span class="flex-1 text-left">Livres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-file-lines"></i></span>
+                                <a href="https://simonlangloissociologue.com/articles.html"><span class="flex-1 text-left">Articles</span></a>
+                            </button>
+
+                            <button onclick="switchTab('chapitres')" data-tab="chapitres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bookmark"></i></span>
+                                <a href="https://simonlangloissociologue.com/chapitres.html"><span class="flex-1 text-left">Chapitres</span></a>
+                            </button>
+
+                            <button onclick="switchTab('comptes-rendus')" data-tab="comptes-rendus" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-feather"></i></span>
+                                <a href="https://simonlangloissociologue.com/comptes-rendus.html"><span class="flex-1 text-left">Comptes-rendus</span></a>
+                            </button>
+
+
+                            <button onclick="switchTab('nouvelles')" data-tab="nouvelles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bullhorn"></i></span>
+                                <a href="https://simonlangloissociologue.com/nouvelles.html"><span class="flex-1 text-left">Nouvelles</span></a>
+                            </button>
+                        </nav>
+
+                        <!-- Section Bio / Expertise -->
+                        <div class="px-5 py-3.5 mx-4 my-1 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed text-center">
+                            Expert en sociologie du changement social, stratification et modes de vie. Auteur de multiples ouvrages sur la société québécoise et la comparaison internationale. Lauréat de la Médaille de l'Assemblée nationale du Québec.
+                        </div>
+
+                        <!-- Pied du menu : Logo Université Laval & Coordonnées -->
+                        <div class="p-4 mt-2 border-t border-slate-100 bg-slate-50/50 text-center space-y-2.5 rounded-b-2xl">
+                            <div class="flex items-center justify-center space-x-2">
+                                <div class="bg-ulaval-red text-white font-serif font-bold text-xs px-2 py-1 rounded shadow-sm">UL</div>
+                                <span class="text-xs font-bold tracking-tight text-slate-900 uppercase">Université Laval</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 space-y-1">
+                                <p><i class="fa-solid fa-envelope mr-1.5 text-slate-400"></i><a href="mailto:simon.langlois@soc.ulaval.ca" class="hover:underline text-slate-700 font-medium">simon.langlois@soc.ulaval.ca</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photographie et Titre (repris de l'ancienne sidebar) -->
+                <a href="https://simonlangloissociologue.com/" class="flex items-center space-x-3 hover:opacity-85 transition">
+                    <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-sm border-2 border-slate-200 shrink-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/simonlanglois/main/Langlois-Simon-Wiki.jpg" title="[Photo en Creative Commons]"
+                             alt="Simon Langlois" 
+                             class="w-full h-full object-cover object-center"
+                             onerror="this.src='https://placehold.co/150x150/e2e8f0/475569?text=SL'">
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-tight">SIMON LANGLOIS, <span class="text-slate-600 font-semibold text-xs sm:text-sm">Ph.D.</span></h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-ulaval-red uppercase tracking-wider mt-0.5">Professeur émérite, ULaval</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Portion droite : Date de mise à jour -->
+            <div class="flex items-center space-x-3">
+                <span class="text-xs font-medium bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200">
+                    <i class="fa-regular fa-calendar-days mr-1.5 text-slate-400"></i><span id="topbar-last-update">Mise à jour</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Zone d'affichage dynamique (vidée pour servir de frame) -->
+        <div id="content-container" class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-100/70">
+            <!-- SECTION LIVRES (INTACTE) -->
+            <div id="page-livres" class="page-content space-y-8 max-w-5xl mx-auto">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Bibliographie complète</span>
+                        <h3 class="text-2xl font-bold text-slate-900 academic-serif mt-1">Monographies et Directions d'ouvrages</h3>
+                    </div>
+                    <div class="hidden sm:flex items-center space-x-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                        <i class="fa-solid fa-book-open text-ulaval-red"></i>
+                        <span id="livres-publications-count">12 publications répertoriées</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 pb-2 border-b border-slate-200">
+                        <div class="w-8 h-8 rounded-lg bg-ulaval-red/10 text-ulaval-red flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif">En tant qu’auteur ou co-auteur</h3>
+                    </div>
+
+
+
+         
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2027</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/livres/sociologie-et-savoirs-fondes" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Sociologie et savoirs fondés <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Presses de l'Université Laval, 2027, 252 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2018</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.septentrion.qc.ca/catalogue/refondations-nationales-au-canada-et-au-quebec" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Refondations nationales au Canada et au Québec <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Septentrion, 2018 [ISBN 918-2-89791-011-2]</p>
+                            </div>
+                        </div>
+
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2016</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://delbussoediteur.ca/publications/le-quebec-change/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Le Québec change <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, De Busso, 2016, 306 p. [ISBN 978-2-924719-05-3]</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <a href="http://delbussoediteur.ca/wp-content/uploads/Le-Quebec-change-extrait.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ulaval-red hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-file-pdf"></i> Télécharger l'extrait
+                                </a>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2012</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2025/05/nb-intentions.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Intentions d’auteurs sur le Québec, le Canada et les sciences sociales <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Nota Bene, 2012, 385 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2005</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/consommer-en-france-simon-langlois_pdf-1.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Consommer en France. Cinquante ans de travaux scientifiques du Crédoc <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">La tour d’Aigues, L’Aube, 2005, 371 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2005</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.mqup.ca/recent-social-trends-in-canada--1960-2000-products-9780773529557.php" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Recent Social Trends in Canada 1960-2000 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Lance W. Roberts, Rodney A. Clifton, Barry Ferguson et Karen M. Kampen. Montréal, McGill-Queen’s University Press, 2005.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2002</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/ps/2003-v22-n1-ps521/006582ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Les raisons fortes. Nature et signification de l’appui et la souveraineté du Québec <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Gilles Gagné. Montréal, Les Presses de l’Université de Montréal, 2002.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">1990</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://ulaval.on.worldcat.org/search?queryString=La+soci%C3%A9t%C3%A9+qu%C3%A9b%C3%A9coise+en+tendances#/oclc/4669421457" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        La société québécoise en tendances, 1960-1990 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Jean-Paul Baillargeon, Gary Caldwell, Guy Fréchet, Madeleine Gauthier et Jean-Pierre Simard. Québec, IQRC, 1990, 667 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">1991</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.mqup.ca/recent-social-trends-in-quebec--1960-1990-products-9780773508798.php?page_id=73&" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Recent Social Trends in Québec, 1960-1990 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Jean-Paul Baillargeon, Gary Caldwell, Guy Fréchet, Madeleine Gauthier et Jean-Pierre Simard. Montréal, McGill-Queen’s University Press et Frankfurt, Campus Verlag, 1991, 607 p.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-center space-x-3 pb-2 border-b border-slate-200">
+                        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif">En tant qu’éditeur ou co-éditeur</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2013</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/livres/sociologie-du-quebec-en-mutation-aux-origines-de-la-revolution-tranquille" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        [Jean-Charles Falardeau] Sociologie du Québec en mutation. Aux origines de la Révolution tranquille <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Introduction et choix de textes par Simon Langlois et Robert Leroux. Québec, PUL, 2013.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2004</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/produit/aspects-de-la-nouvelle-francophonie-canadienne" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Aspects de la nouvelle francophonie canadienne <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Sous la direction de Simon Langlois et Jocelyn Létourneau. Québec, PUL, 2004.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2003</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://groupenotabene.com/publication/briser-les-solitudes-les-francophonies-canadiennes-et-quebecoises/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Briser les solitudes. Les francophonies canadiennes et québécoise <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Sous la direction de Simon Langlois et Jean-Louis Roy. Québec, Nota Bene, 2003.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">1994</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.jstor.org/stable/j.ctt7zqn5" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Convergence or Divergence ? Comparing Recent Social Trends in Industrialized Societies <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Ed. avec Theodore Caplow, Wolfgang Glatzer et Henri Mendras. Montréal, McGill-Queen’s University Press et Frankfurt, Campus Verlag, 1994.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pied de page discret -->
+        <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500 shrink-0">
+            © 2026 Simon Langlois, Ph.D. • Professeur émérite de sociologie, Université Laval. Tous droits réservés.
+        </footer>
+    </main>
+
+    <!-- Script JavaScript pour la gestion interactive des onglets et du menu déployable -->
+    <script>
+        const tabMeta = {
+            'accueil': { title: 'Accueil - Présentation', icon: 'fa-house', subtitle: 'Profil académique et actualités sociologiques' },
+            'livres': { title: 'Livres', icon: 'fa-book', subtitle: 'Monographies et directions d\'ouvrages' },
+            'articles': { title: 'Articles', icon: 'fa-file-lines', subtitle: 'Articles dans des revues scientifiques à comité de lecture' },
+            'chapitres': { title: 'Chapitres', icon: 'fa-bookmark', subtitle: 'Contributions à des ouvrages collectifs' },
+            'comptes-rendus': { title: 'Comptes-rendus', icon: 'fa-feather', subtitle: 'Notes de lecture et critiques d\'ouvrages sociologiques' },
+            'blogue': { title: 'Blogue', icon: 'fa-pen-nib', subtitle: 'Billets d\'opinion et réflexions sociologiques' },
+            'nouvelles': { title: 'Nouvelles', icon: 'fa-bullhorn', subtitle: 'Actualités, conférences et distinctions' }
+        };
+
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const menuChevron = document.getElementById('menu-chevron');
+        const menuWrapper = document.getElementById('menu-dropdown-wrapper');
+
+        function closeDropdownMenu() {
+            if (dropdownMenu) {
+                dropdownMenu.classList.add('hidden');
+                dropdownMenu.classList.remove('flex');
+            }
+            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+            if (menuChevron) menuChevron.classList.remove('rotate-180');
+        }
+
+        function toggleDropdownMenu() {
+            if (!dropdownMenu) return;
+            const isHidden = dropdownMenu.classList.contains('hidden');
+            if (isHidden) {
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+                if (menuChevron) menuChevron.classList.add('rotate-180');
+            } else {
+                closeDropdownMenu();
+            }
+        }
+
+        if (menuToggleBtn) {
+            menuToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleDropdownMenu();
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (menuWrapper && !menuWrapper.contains(e.target)) {
+                closeDropdownMenu();
+            }
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            const targetPage = document.getElementById('page-' + tabId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-xs');
+                btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+                const iconSpan = btn.querySelector('.w-8');
+                if (iconSpan) iconSpan.classList.remove('text-white');
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-xs');
+            }
+
+            const topbarTitle = document.getElementById('topbar-title');
+            const topbarSubtitle = document.getElementById('topbar-subtitle');
+            const topbarIcon = document.getElementById('topbar-icon');
+            if (tabMeta[tabId] && topbarTitle && topbarSubtitle && topbarIcon) {
+                topbarTitle.innerText = tabMeta[tabId].title;
+                topbarSubtitle.innerText = tabMeta[tabId].subtitle;
+                topbarIcon.innerHTML = `<i class="fa-solid ${tabMeta[tabId].icon}"></i>`;
+            }
+
+            closeDropdownMenu();
+
+            const container = document.getElementById('content-container');
+            if (container) container.scrollTop = 0;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const lastUpdateEl = document.getElementById('topbar-last-update');
+            if (lastUpdateEl) {
+                const now = new Date();
+                const mois = now.toLocaleDateString('fr-CA', { month: 'long' });
+                const moisCapitalise = mois.charAt(0).toUpperCase() + mois.slice(1);
+                const annee = now.getFullYear();
+                lastUpdateEl.textContent = `Mise à jour : ${moisCapitalise} ${annee}`;
+            }
+            const livresPage = document.getElementById('page-livres');
+            if (livresPage) {
+                const count = livresPage.querySelectorAll('.grid > div').length;
+                const headerCounter = document.getElementById('livres-publications-count');
+                if (headerCounter) {
+                    headerCounter.textContent = `${count} publication${count > 1 ? 's' : ''} répertoriée${count > 1 ? 's' : ''}`;
+                }
+                const sidebarCounter = document.getElementById('sidebar-livres-count');
+                if (sidebarCounter) {
+                    sidebarCounter.textContent = count;
+                }
+            }
+            switchTab('livres');
+            if (window.innerWidth >= 1024) {
+                toggleDropdownMenu();
+            }
+        });
+    </script>
+
+    <!-- Modal pour l'affichage des PDF -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
+        <div class="bg-white w-full h-full max-w-7xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+                    <h3 id="pdf-modal-title" class="font-serif font-bold text-base tracking-wide">Visionneuse PDF</h3>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a id="pdf-modal-download" href="#" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Ouvrir/Télécharger
+                    </a>
+                    <button onclick="closePdfModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-100 relative">
+                <iframe id="pdf-iframe" src="" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPdfModal(url, title) {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            const downloadBtn = document.getElementById('pdf-modal-download');
+            const titleEl = document.getElementById('pdf-modal-title');
+            
+            iframe.src = url;
+            downloadBtn.href = url;
+            titleEl.innerText = title || 'Document PDF';
+            modal.classList.remove('hidden');
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            const iframe = document.getElementById('pdf-iframe');
+            iframe.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // Intercepter tous les clics sur les liens .pdf
+        document.addEventListener('click', function(e) {
+            let target = e.target.closest('a');
+            if (target && target.href) {
+                let href = target.getAttribute('href');
+                if (href && (href.toLowerCase().endsWith('.pdf') || href.toLowerCase().includes('.pdf?') || target.innerText.toLowerCase().includes('pdf') || target.innerHTML.toLowerCase().includes('fa-file-pdf'))) {
+                    // Si c'est un lien PDF, on ouvre la modale
+                    e.preventDefault();
+                    openPdfModal(target.href, target.innerText.trim());
+                }
+            }
+        });
+
+        // Fermer la modale avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePdfModal();
+                closeDropdownMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>
+```[cite: 1, 2]
