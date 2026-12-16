@@ -334,6 +334,10 @@
 
             const container = document.getElementById('content-container');
             if (container) container.scrollTop = 0;
+
+            if (typeof logPageVisit === 'function') {
+                logPageVisit(tabMeta[tabId] ? tabMeta[tabId].title : tabId);
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -402,6 +406,10 @@
             downloadBtn.href = url;
             titleEl.innerText = title || 'Document PDF';
             modal.classList.remove('hidden');
+
+            if (typeof logPageVisit === 'function') {
+                logPageVisit('PDF : ' + (title || url));
+            }
         }
 
         function closePdfModal() {
@@ -430,6 +438,37 @@
                 closePdfModal();
                 closeDropdownMenu();
             }
+        });
+    </script>
+
+    <!-- Suivi analytique Google Sheets -->
+    <script>
+        // Remplacez cette URL par l'URL de déploiement (Application Web) de votre script Google Apps Script
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6TfIJaY1PKWcIWZsWkePJEhpDnA_37KmwmpcTuDJya2Q6ekjVscpt0_7n4mLmNzrfDg/exec";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA');
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Nouvelles');
         });
     </script>
 </body>
