@@ -295,6 +295,14 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
         const menuChevron = document.getElementById('menu-chevron');
         const menuWrapper = document.getElementById('menu-dropdown-wrapper');
 
+        function isDesktopDevice() {
+            const ua = navigator.userAgent || '';
+            const isMobileOrTabletUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Tablet|PlayBook|Silk/i.test(ua)
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const hasCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            return !isMobileOrTabletUA && !hasCoarsePointer && window.innerWidth >= 1024;
+        }
+
         function closeDropdownMenu() {
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
@@ -308,6 +316,7 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
             if (!dropdownMenu) return;
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
+                if (!isDesktopDevice()) return;
                 dropdownMenu.classList.remove('hidden');
                 dropdownMenu.classList.add('flex');
                 if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
@@ -394,7 +403,7 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
                 }
             }
             switchTab('accueil');
-            if (window.innerWidth >= 1024) {
+            if (isDesktopDevice()) {
                 toggleDropdownMenu();
             }
         });
