@@ -735,6 +735,23 @@
         const menuChevron = document.getElementById('menu-chevron');
         const menuWrapper = document.getElementById('menu-dropdown-wrapper');
 
+        function isDesktopDevice() {
+            const ua = navigator.userAgent || '';
+            const isMobileOrTabletUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Tablet|PlayBook|Silk/i.test(ua)
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const hasCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            return !isMobileOrTabletUA && !hasCoarsePointer && window.innerWidth >= 1024;
+        }
+
+        function openDropdownMenu() {
+            if (dropdownMenu) {
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+            }
+            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+            if (menuChevron) menuChevron.classList.add('rotate-180');
+        }
+
         function closeDropdownMenu() {
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
@@ -748,10 +765,7 @@
             if (!dropdownMenu) return;
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
-                dropdownMenu.classList.remove('hidden');
-                dropdownMenu.classList.add('flex');
-                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
-                if (menuChevron) menuChevron.classList.add('rotate-180');
+                openDropdownMenu();
             } else {
                 closeDropdownMenu();
             }
@@ -834,6 +848,11 @@
                 }
             }
             switchTab('chapitres');
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+            } else {
+                closeDropdownMenu();
+            }
         });
     </script>
 
