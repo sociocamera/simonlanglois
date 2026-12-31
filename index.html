@@ -303,6 +303,15 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
             return !isMobileOrTabletUA && !hasCoarsePointer && window.innerWidth >= 1024;
         }
 
+        function openDropdownMenu() {
+            if (dropdownMenu) {
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+            }
+            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+            if (menuChevron) menuChevron.classList.add('rotate-180');
+        }
+
         function closeDropdownMenu() {
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
@@ -316,11 +325,7 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
             if (!dropdownMenu) return;
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
-                if (!isDesktopDevice()) return;
-                dropdownMenu.classList.remove('hidden');
-                dropdownMenu.classList.add('flex');
-                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
-                if (menuChevron) menuChevron.classList.add('rotate-180');
+                openDropdownMenu();
             } else {
                 closeDropdownMenu();
             }
@@ -403,6 +408,11 @@ Serge Paugam propose une analyse empirique dâ€™envergure des diverses formes dâ€
                 }
             }
             switchTab('accueil');
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+            } else {
+                closeDropdownMenu();
+            }
         });
     </script>
 
