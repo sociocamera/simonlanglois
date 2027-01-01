@@ -486,6 +486,10 @@
         }
 
         function closeDropdownMenu() {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+                return;
+            }
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
                 dropdownMenu.classList.remove('flex');
@@ -496,6 +500,10 @@
 
         function toggleDropdownMenu() {
             if (!dropdownMenu) return;
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+                return;
+            }
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
                 openDropdownMenu();
@@ -507,12 +515,28 @@
         if (menuToggleBtn) {
             menuToggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (isDesktopDevice()) {
+                    openDropdownMenu();
+                    return;
+                }
                 toggleDropdownMenu();
             });
         }
 
         document.addEventListener('click', (e) => {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+                return;
+            }
             if (menuWrapper && !menuWrapper.contains(e.target)) {
+                closeDropdownMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+            } else {
                 closeDropdownMenu();
             }
         });
