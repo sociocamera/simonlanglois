@@ -175,8 +175,8 @@
                         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
                             <div>
                                 <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Ce site</span>
-                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://sociocamera.github.io/simonlanglois/examen-critique-etude-classes-sociales-iris-simon-langlois.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Examen critique de l’étude sur les classes
-sociales par l’IRIS</a></h4>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><button type="button" onclick="toggleArticleReader('article-iris-critique')" aria-expanded="false" aria-controls="article-iris-critique" class="text-left hover:text-ulaval-red transition inline-flex items-center gap-1.5 cursor-pointer">Examen critique de l’étude sur les classes
+sociales par l’IRIS</button></h4>
                                 <p class="text-xs text-slate-600 mt-1">
                                     Simon Langlois critique l’étude de l’IRIS sur les classes sociales au Québec, jugée méthodologiquement fragile pour avoir dilué la notion de classe ouvrière (66,3 % de la population active) et assimilé juges et élus à la classe capitaliste. S’appuyant sur la sociologie de la stratification, il plaide pour des catégories plus rigoureuses. 
                                 </p>
@@ -203,6 +203,81 @@ sociales par l’IRIS</a></h4>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Panneau de lecture intégré sous la ligne des cases -->
+                    <article id="article-iris-critique" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden transition-all">
+                        <!-- Barre d'en-tête du lecteur avec bouton de fermeture -->
+                        <div class="bg-slate-900 text-white px-6 sm:px-8 py-4 flex items-center justify-between border-b border-slate-800">
+                            <div class="flex items-center space-x-2.5 text-xs uppercase tracking-wider text-slate-300 font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-ulaval-gold"></span>
+                                <span>Tribune • Texte intégral</span>
+                            </div>
+                            <button type="button" onclick="closeArticleReader('article-iris-critique')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-ulaval-red text-white px-3 py-1.5 rounded-lg transition cursor-pointer" title="Refermer l'article">
+                                <i class="fa-solid fa-xmark text-sm"></i>
+                                <span>Refermer</span>
+                            </button>
+                        </div>
+
+                        <!-- Corps de l'article : mise en page éditoriale académique -->
+                        <div class="px-6 sm:px-12 md:px-16 py-10 md:py-12 max-w-4xl mx-auto">
+                            <header class="text-center border-b border-slate-200 pb-8 mb-8">
+                                <p class="text-xs font-bold uppercase tracking-widest text-ulaval-red mb-3">Analyse sociologique</p>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 academic-serif leading-snug">
+                                    Examen critique de l’étude sur les classes sociales par l’IRIS
+                                </h2>
+                                <p class="mt-4 text-sm sm:text-base font-medium text-slate-600">
+                                    Simon Langlois
+                                </p>
+                            </header>
+
+                            <div class="academic-serif text-[15px] sm:text-base text-slate-800 leading-[1.85] space-y-5 text-justify">
+                                <p>
+                                    Une récente publication <a href="https://iris-recherche.qc.ca/publications/portrait-classe-ouvriere/" target="_blank" rel="noopener noreferrer" title="Consulter la publication de l’IRIS (lien externe)" aria-label="Consulter la publication de l’IRIS (lien externe)" class="inline-flex items-center justify-center text-ulaval-red hover:text-ulaval-darkred align-baseline mx-0.5 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a> de l’Institut de recherche et d’informations socioéconomiques (IRIS) n’a pas manqué de surprendre bien des sociologues. Un examen critique de ce rapport médiatisé – voir <em>Le Devoir</em> le 10 décembre 2026 – s’impose. Les auteurs distinguent trois classes sociales au Québec&#160;: la classe capitaliste, la classe moyenne et la classe ouvrière<sup><a href="#note-iris-1" class="text-ulaval-red font-sans font-bold hover:underline px-0.5">1</a></sup>. Si le critère du revenu reste central pour l’étude des conditions de vie, reconnaissent les auteurs, il leur apparaissait nécessaire de privilégier celui du pouvoir réel que possède une personne, soit son niveau dans la hiérarchie et son degré d’autonomie. Or ce critère a mal été opérationnalisé et défini de manière très approximative. Cela les a conduits à élargir de manière beaucoup trop large le concept de classe ouvrière en spécifiant que 66,3 % de la population active québécoise en faisait partie ! Les auteurs ont par ailleurs inclus les juges des cours supérieures ainsi que les élus de l’Assemblée nationale dans «&#160;la classe capitaliste&#160;», ce qui signifie que les députés de <em>Québec solidaire</em> seraient dans la même classe sociale que les Péladeau, Coutu, Desmarais et autres grands entrepreneurs (non, ce n’est pas une blague !). Pourquoi ? Parce que les auteurs du rapport ont repris telle quelle la nomenclature 1 de la PCN de Statistique Canada… Cette analyse des classes sociales au Québec en privilégiant le critère du pouvoir ne tient pas la route. Le hasard veut que j’aie analysé la même source de données <a href="https://www.erudit.org/fr/revues/cdd/2021-n75-cdd06984/1088875ar.pdf" target="_blank" rel="noopener noreferrer" title="Consulter la source de données sur Érudit (lien externe)" aria-label="Consulter la source de données sur Érudit (lien externe)" class="inline-flex items-center justify-center text-ulaval-red hover:text-ulaval-darkred align-baseline mx-0.5 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a> de l’organisme fédéral afin de livrer une étude sur les classes sociales québécoises et le lecteur pourra aisément comparer les deux exploitations des mêmes statistiques<sup><a href="#note-iris-2" class="text-ulaval-red font-sans font-bold hover:underline px-0.5">2</a></sup>.
+                                </p>
+
+                                <p class="indent-8">
+                                    Le rapport publié par l’IRIS dilue la réalité sociologique de la classe ouvrière en l’étendant à une grande diversité de positions sociales au point d’y placer les deux tiers des personnes occupées au Québec. Avant d’exposer les arguments sociologiques sur lesquels repose ma critique, je souhaite faire état d’un argument personnel. J’ai bien connu les contours de la classe ouvrière de l’intérieur. Je suis fils d’ouvrier (mon père était dans le bâtiment) et mon beau-père a œuvré dans le forage à Thetford Mines pour nourrir ses douze enfants. Par devoir de mémoire et par affection bien réelle pour mon milieu d’origine qui est aussi encore largement mon milieu de vie, je déplore que des chercheurs universitaires dénaturent un concept classique – celui de classe ouvrière – qui rend compte d’une forme d’appartenance à la société et d’un groupement qui a lutté pour transformer les conditions de travail, les relations professionnelles et même la démocratie (je pense à la grève de l’amiante en 1949 qu’a bien connue mon beau-père).
+                                </p>
+
+                                <p class="indent-8">
+                                    Je mettrai plus longuement ma casquette de sociologue pour cette fois examiner les concepts qui rendent compte des appartenances sociales et professionnelles et pour avancer que la sociologie a livré des savoirs mieux fondés que ceux récemment publiés par l’IRIS. La classe ouvrière désignait à la fin du XIXe siècle le groupement des travailleurs manuels (les cols bleus) exploités lors de la Révolution industrielle. La stratification sociale a bien changé dans le siècle qui a suivi. Maurice Halbwachs (France) et C. Wright Mills (États-Unis) ont analysé, en parallèle à la classe ouvrière, la montée d’une nouvelle classe sociale dans la première moitié du XXe siècle, soit celle des employés (les «&#160;cols blancs&#160;», dans le langage de l’époque) dans les organisations de taille de plus en plus grande (appareils de l’État, grandes entreprises, etc.). Les ouvriers et les employés partageaient certes certains traits sur le marché du travail et avaient des revendications communes (contrer les faibles salaires, par exemple), mais ils formaient des classes sociales distinctes comme l’avait bien vu Halbwachs dans ses travaux empiriques classiques en statuant que les ouvriers transforment la matière alors que les employés gèrent des relations sociales.
+                                </p>
+
+                                <p class="indent-8">
+                                    Au cours des Trente glorieuses (1945-1975), les ouvriers et les employés ont formé une vaste classe moyenne qui a donné naissance aux banlieues et qui s’est engagée dans la société de consommation de masse (voir la grande enquête Tremblay-Fortin de l’école sociologique de l’université Laval), prenant appui sur les mouvements sociaux, les gains du syndicalisme et les avancées des mesures législatives (code du travail) au sein de ce qu’on pourrait appeler (pour faire vite, je le reconnais) le capitalisme national. Durant cette même période, l’extension considérable du système d’éducation dans les sociétés développées a ouvert la voie à la transformation radicale de la stratification sociale et entraîné la grande mutation de la condition des femmes. Le nombre de techniciens a explosé ainsi que celui des diplômés de l’enseignement postsecondaire, donnant naissance à ce qu’on a appelé les classes intermédiaires et à l’élargissement des couches supérieures, notamment celles des professionnels. La mondialisation qui a remis en question le capitalisme national de l’époque des Trente glorieuses a frappé de plein fouet la classe ouvrière dans tous les pays occidentaux. Elle n’est pas disparue mais ses effectifs ont fondu.
+                                </p>
+
+                                <p class="indent-8">
+                                    À la suite de ces mutations sociales (mondialisation &amp; extension de la scolarisation), certains sociologues ont décrété dans les années 1990 «&#160;la fin des classes sociales&#160;», un diagnostic qui a emporté une certaine adhésion. D’autres auteurs ont remis en question le caractère trop agrégé et trop abstrait des grands schémas de classes sociales qualifiés de «&#160;nominalistes&#160;» et identifiés de diverses manières&#160;: classes populaires, classes dominées, classes moyennes, bourgeoisie, petite bourgeoisie, classes supérieures, etc. Ces concepts ont été utiles pour l’analyse macrosociologique des mouvements sociaux d’envergure ou pour l’explication des révolutions, mais ces schémas souffrent d’une forte hétérogénéité interne. D’autres chercheurs ont remis en cause le caractère dominant de l’appartenance de classes dans la modernité avancée qui doit désormais coexister avec l’ethnicité, le genre et la génération dans les perspectives intersectorielles. L’appartenance à des classes sociales n’est pas indépendante d’autres types de facteurs qui influencent le positionnement social des individus.
+                                </p>
+
+                                <p class="indent-8">
+                                    La sociologie contemporaine a statué que, loin d’être mortes, les classes sociales avaient plutôt changé et qu’elles continuaient à jouer un rôle majeur. Ces recherches (auxquelles je pense avoir contribué modestement !) de la quatrième génération des études en stratification sociale identifient désormais des microclasses, des mésoclasses et des macroclasses afin de mieux rendre compte des réalités sociales. Une nouvelle génération de travaux empiriques a émergé dans les années 2000 en privilégiant les professions comme unité à considérer dans la construction de sous-ensembles de statuts sociaux plus homogènes, regroupant un nombre restreint d’emplois et d’occupations. De tels sous-ensembles se révèlent davantage discriminants pour l’analyse des inégalités sous toutes leurs formes – inégalités de revenus, de pouvoir, inégalités culturelles, etc. – et ils parviennent mieux à expliquer la variance des attitudes et des comportements. La sociologie de la stratification sociale a ouvert de nouvelles pistes<a href="https://journals.openedition.org/ress/11839" target="_blank" rel="noopener noreferrer" title="Consulter l’article sur OpenEdition (lien externe)" aria-label="Consulter l’article sur OpenEdition (lien externe)" class="inline-flex items-center justify-center text-ulaval-red hover:text-ulaval-darkred align-baseline ml-0.5 mr-0.5 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a> avec l’examen des relations sociales définies par la coopération fonctionnelle et l’interdépendance entre les individus, une perspective inspirée par l’analyse fondatrice de la division du travail par Émile Durkheim en 1893 qui permet de mieux rendre compte des relations de pouvoir et des différences sociales de toutes sortes<sup><a href="#note-iris-3" class="text-ulaval-red font-sans font-bold hover:underline px-0.5">3</a></sup>. J’arrête là ce trop bref cours de sociologie 101. L’IRIS a livré d’importants travaux sur les questions sociales mais il était nécessaire de souligner la nécessité de mieux définir les concepts relatifs aux appartenances sociales afin que les lecteurs en voient l’utilité pour l’élaboration des politiques publiques et, au passage, pour rassurer la gauche québécoise que les députés de <em>Québec solidaire</em> ne font pas parti de la «&#160;classe capitaliste&#160;» !
+                                </p>
+                            </div>
+
+                            <!-- Notes de bas de page -->
+                            <footer class="mt-10 pt-6 border-t border-slate-200 font-sans text-xs text-slate-600 space-y-2.5 leading-relaxed">
+                                <p id="note-iris-1">
+                                    <span class="font-bold text-ulaval-red mr-1.5">1.</span> Philippe Larose et Guillaume Tremblay-Boily, <span class="underline">Le pouvoir au centre des dynamiques de classe</span>, Montréal, IRIS, 2026.
+                                </p>
+                                <p id="note-iris-2">
+                                    <span class="font-bold text-ulaval-red mr-1.5">2.</span> Voir Simon Langlois, « La stratification sociale de la société québécoise, revisitée et mise à jour 1971-2016 », <em>Les Cahiers des Dix</em>, numéro 75, 2021 : 149-200 ; Simon Langlois «&#160;Immigration et classes sociales au Québec&#160;», <em>Les Cahiers des Dix</em>, numéro 77, 2023&#160;: 71-83.
+                                </p>
+                                <p id="note-iris-3">
+                                    <span class="font-bold text-ulaval-red mr-1.5">3.</span> Simon Langlois, «&#160;Émile Durkheim, théoricien de la stratification sociale et précurseur de l’approche par les microclasses&#160;», <em>Revue européenne des sciences sociales</em>, volume 63, numéro 1, 2025&#160;: 99-125.
+                                </p>
+                            </footer>
+
+                            <!-- Bouton de fermeture en bas de l'article -->
+                            <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end">
+                                <button type="button" onclick="closeArticleReader('article-iris-critique')" class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg transition cursor-pointer">
+                                    <i class="fa-solid fa-chevron-up"></i>
+                                    <span>Refermer l’article</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -396,6 +471,36 @@ sociales par l’IRIS</a></h4>
                 }
             }
         });
+
+        function openArticleReader(articleId) {
+            const articleEl = document.getElementById(articleId);
+            if (!articleEl) return;
+            articleEl.classList.remove('hidden');
+            const triggerBtn = document.querySelector(`[aria-controls="${articleId}"]`);
+            if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+            articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (typeof logPageVisit === 'function') {
+                logPageVisit('Article : Examen critique de l’étude sur les classes sociales par l’IRIS');
+            }
+        }
+
+        function closeArticleReader(articleId) {
+            const articleEl = document.getElementById(articleId);
+            if (!articleEl) return;
+            articleEl.classList.add('hidden');
+            const triggerBtn = document.querySelector(`[aria-controls="${articleId}"]`);
+            if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleArticleReader(articleId) {
+            const articleEl = document.getElementById(articleId);
+            if (!articleEl) return;
+            if (articleEl.classList.contains('hidden')) {
+                openArticleReader(articleId);
+            } else {
+                closeArticleReader(articleId);
+            }
+        }
 
         // Fermer la modale avec la touche Échap
         document.addEventListener('keydown', function(e) {
