@@ -169,20 +169,38 @@
                             <i class="fa-solid fa-newspaper text-ulaval-gold mr-2.5"></i> Débats et Médias
                         </h3>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <div class="border-b border-slate-100 pb-4">
-                            <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
-                            <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/1006760/pouvoir-emporte-droit?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Le pouvoir l’emporte sur le droit</a></h4>
-                            <p class="text-xs text-slate-600 mt-1">
-                                Analyse de l’échec des négociations tarifaires entre le Canada et les États-Unis sous l’angle de Thucydide. Lorsque les États sont inégaux, le pouvoir l’emporte sur le droit. Toutefois, l’histoire et la philosophie enseignent que cette domination comporte des limites.
-                            </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Article 2026-12-31 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Ce site</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://sociocamera.github.io/simonlanglois/examen-critique-etude-classes-sociales-iris-simon-langlois.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Examen critique de l’étude sur les classes
+sociales par l’IRIS</a></h4>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Simon Langlois critique l’étude de l’IRIS sur les classes sociales au Québec, jugée méthodologiquement fragile pour avoir dilué la notion de classe ouvrière (66,3 % de la population active) et assimilé juges et élus à la classe capitaliste. S’appuyant sur la sociologie de la stratification, il plaide pour des catégories plus rigoureuses. 
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
-                            <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/939747/baby-boom-annees-apres-guerre-revolution-tranquille?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Baby-boom, Révolution tranquille et héritage des génération</a></h4>
-                            <p class="text-xs text-slate-600 mt-1">
-                                Cette analyse souligne la mobilité sociale ascendante des femmes et leur émancipation face aux normes traditionnelles, tout en distinguant la « génération lyrique » (1945-1955), marquée par l’optimisme, des cohortes suivantes (1955-1965), confrontées à d’importantes difficultés économiques.
-                            </p>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/1006760/pouvoir-emporte-droit?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Le pouvoir l’emporte sur le droit</a></h4>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Analyse de l’échec des négociations tarifaires entre le Canada et les États-Unis sous l’angle de Thucydide. Lorsque les États sont inégaux, le pouvoir l’emporte sur le droit. Toutefois, l’histoire et la philosophie enseignent que cette domination comporte des limites.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-ulaval-red uppercase">Tribune • Le Devoir</span>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif mt-1"><a href="https://www.ledevoir.com/opinion/idees/939747/baby-boom-annees-apres-guerre-revolution-tranquille?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition inline-flex items-center gap-1.5">Baby-boom, Révolution tranquille et héritage des génération</a></h4>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Cette analyse souligne la mobilité sociale ascendante des femmes et leur émancipation face aux normes traditionnelles, tout en distinguant la « génération lyrique » (1945-1955), marquée par l’optimisme, des cohortes suivantes (1955-1965), confrontées à d’importantes difficultés économiques.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -211,25 +229,10 @@
         const dropdownMenu = document.getElementById('dropdown-menu');
         const menuChevron = document.getElementById('menu-chevron');
         const menuWrapper = document.getElementById('menu-dropdown-wrapper');
-
-        function isDesktopDevice() {
-            const ua = navigator.userAgent || '';
-            const isMobileOrTabletUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Tablet|PlayBook|Silk/i.test(ua)
-                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            const hasCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-            return !isMobileOrTabletUA && !hasCoarsePointer && window.innerWidth >= 1024;
-        }
-
-        function openDropdownMenu() {
-            if (dropdownMenu) {
-                dropdownMenu.classList.remove('hidden');
-                dropdownMenu.classList.add('flex');
-            }
-            if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
-            if (menuChevron) menuChevron.classList.add('rotate-180');
-        }
+        const isMobileOrTablet = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
 
         function closeDropdownMenu() {
+            if (!isMobileOrTablet) return;
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
                 dropdownMenu.classList.remove('flex');
@@ -242,7 +245,10 @@
             if (!dropdownMenu) return;
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
-                openDropdownMenu();
+                dropdownMenu.classList.remove('hidden');
+                dropdownMenu.classList.add('flex');
+                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+                if (menuChevron) menuChevron.classList.add('rotate-180');
             } else {
                 closeDropdownMenu();
             }
@@ -325,10 +331,8 @@
                 }
             }
             switchTab('debats-medias');
-            if (isDesktopDevice()) {
-                openDropdownMenu();
-            } else {
-                closeDropdownMenu();
+            if (!isMobileOrTablet) {
+                toggleDropdownMenu();
             }
         });
     </script>
