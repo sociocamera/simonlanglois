@@ -75,53 +75,49 @@
                     </button>
 
                     <!-- Panneau déployable contenant tous les éléments de l'ancienne sidebar -->
-                    <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-80 max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex-col">
+                    <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-60 max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex-col">
                         
-                        <!-- Menu de navigation principal -->
-                        <nav class="px-4 py-4 space-y-1.5">
-                            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Navigation académique</p>
-                            
-                            <button onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-house"></i></span>
-                                <a href="https://simonlangloissociologue.com"><span class="flex-1 text-left">Accueil/ Profil</span></a>
-                            </button>
 
-                            <button onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
-                               <a href="https://simonlangloissociologue.com/livres.html"><span class="flex-1 text-left">Livres</span></a>
-                            </button>
+<!-- Menu de navigation principal -->
+<nav class="px-4 py-4 space-y-1.5">
+    <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Recherche académique</p>
 
-                            <button onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-file-lines"></i></span>
-                                <a href="https://simonlangloissociologue.com/articles.html"><span class="flex-1 text-left">Articles</span></a>
-                            </button>
+    <a href="https://simonlangloissociologue.com" onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-house"></i></span>
+        <span class="flex-1 text-left">Accueil</span>
+    </a>
 
-                            <button onclick="switchTab('chapitres')" data-tab="chapitres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bookmark"></i></span>
-                                <a href="https://simonlangloissociologue.com/chapitres.html"><span class="flex-1 text-left">Chapitres</span></a>
-                            </button>
+    <a href="https://simonlangloissociologue.com/livres.html" onclick="switchTab('livres')" data-tab="livres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-book"></i></span>
+        <span class="flex-1 text-left">Livres</span>
+    </a>
 
-                            <button onclick="switchTab('comptes-rendus')" data-tab="comptes-rendus" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-feather"></i></span>
-                                <a href="https://simonlangloissociologue.com/comptes-rendus.html"><span class="flex-1 text-left">Comptes-rendus</span></a>
-                            </button>
+    <a href="https://simonlangloissociologue.com/articles.html" onclick="switchTab('articles')" data-tab="articles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-file-lines"></i></span>
+        <span class="flex-1 text-left">Articles</span>
+    </a>
 
-                            <button onclick="switchTab('debats-medias')" data-tab="debats-medias" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-newspaper"></i></span>
-                                <a href="https://simonlangloissociologue.com/debats-et-medias.html"><span class="flex-1 text-left">Débats et médias</span></a>
-                            </button>
+    <a href="https://simonlangloissociologue.com/chapitres.html" onclick="switchTab('chapitres')" data-tab="chapitres" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bookmark"></i></span>
+        <span class="flex-1 text-left">Chapitres</span>
+    </a>
 
+    <a href="https://simonlangloissociologue.com/comptes-rendus.html" onclick="switchTab('comptes-rendus')" data-tab="comptes-rendus" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-feather"></i></span>
+        <span class="flex-1 text-left">Comptes-rendus</span>
+    </a>
 
-                            <button onclick="switchTab('nouvelles')" data-tab="nouvelles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
-                                <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bullhorn"></i></span>
-                                <a href="https://simonlangloissociologue.com/nouvelles.html"><span class="flex-1 text-left">Nouvelles</span></a>
-                            </button>
-                        </nav>
+    <a href="https://simonlangloissociologue.com/debats-et-medias.html" onclick="switchTab('debats-medias')" data-tab="debats-medias" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-newspaper"></i></span>
+        <span class="flex-1 text-left">Débats et médias</span>
+    </a>
 
+    <a href="https://simonlangloissociologue.com/nouvelles.html" onclick="switchTab('nouvelles')" data-tab="nouvelles" class="nav-btn w-full flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-700 hover:bg-slate-100 group">
+        <span class="w-8 text-center text-slate-500 group-hover:text-ulaval-red transition-colors"><i class="fa-solid fa-bullhorn"></i></span>
+        <span class="flex-1 text-left">Nouvelles</span>
+    </a>
+</nav>
                         <!-- Section Bio / Expertise -->
-                        <div class="px-5 py-3.5 mx-4 my-1 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed text-center">
-                            Expert en sociologie du changement social, stratification et modes de vie. Auteur de multiples ouvrages sur la société québécoise et la comparaison internationale. Lauréat de la Médaille de l'Assemblée nationale du Québec.
-                        </div>
 
                         <!-- Pied du menu : Logo Université Laval & Coordonnées -->
                         <div class="p-4 mt-2 border-t border-slate-100 bg-slate-50/50 text-center space-y-2.5 rounded-b-2xl">
@@ -163,7 +159,7 @@
         <!-- Zone d'affichage dynamique (vidée pour servir de frame) -->
         <div id="content-container" class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-100/70">
             <!-- SECTION LIVRES (INTACTE) -->
-            <div id="page-livres" class="page-content space-y-8 max-w-5xl mx-auto">
+            <div id="page-livres" class="page-content space-y-8 max-w-5xl mx-auto" style="width: 90%;">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
                     <div>
                         <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Bibliographie complète</span>
@@ -449,6 +445,10 @@
         }
 
         function closeDropdownMenu() {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+                return;
+            }
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
                 dropdownMenu.classList.remove('flex');
@@ -458,6 +458,10 @@
         }
 
         function toggleDropdownMenu() {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
+                return;
+            }
             if (!dropdownMenu) return;
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
@@ -477,6 +481,12 @@
         document.addEventListener('click', (e) => {
             if (menuWrapper && !menuWrapper.contains(e.target)) {
                 closeDropdownMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (isDesktopDevice()) {
+                openDropdownMenu();
             }
         });
 
