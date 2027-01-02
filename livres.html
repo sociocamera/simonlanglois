@@ -162,77 +162,245 @@
 
         <!-- Zone d'affichage dynamique (vidée pour servir de frame) -->
         <div id="content-container" class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-100/70">
-<!-- SECTION NOUVELLES (INTACTE) -->
-            <div id="page-nouvelles" class="space-y-8 max-w-5xl mx-auto">
+            <!-- SECTION LIVRES (INTACTE) -->
+            <div id="page-livres" class="page-content space-y-8 max-w-5xl mx-auto">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Actualités et Annonces</span>
-                        <h3 class="text-2xl font-bold text-slate-900 academic-serif mt-1">Nouvelles et Événements récents</h3>
+                        <span class="text-xs font-semibold text-ulaval-red bg-red-50 px-3 py-1 rounded-full uppercase tracking-wider">Bibliographie complète</span>
+                        <h3 class="text-2xl font-bold text-slate-900 academic-serif mt-1">Monographies et Directions d'ouvrages</h3>
                     </div>
                     <div class="hidden sm:flex items-center space-x-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
-                        <i class="fa-solid fa-bullhorn text-ulaval-red"></i>
-                        <span>Informations officielles</span>
+                        <i class="fa-solid fa-book-open text-ulaval-red"></i>
+                        <span id="livres-publications-count">12 publications répertoriées</span>
                     </div>
                 </div>
 
-                <div class="space-y-6">
-                    <!-- Article 1: Simon Langlois honoré par le Grand chef Wendat -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
-                            <div>
-                                <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-1 rounded-md">28 septembre 2026</span>
-                                <h4 class="text-lg font-bold text-slate-900 academic-serif mt-1">SIMON LANGLOIS (honoré par le Grand chef de la nation Wendat, Pierre Picard)</h4>
-                            </div>
-                            <span class="text-xs text-slate-500 font-medium bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">Cérémonie officielle</span>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 pb-2 border-b border-slate-200">
+                        <div class="w-8 h-8 rounded-lg bg-ulaval-red/10 text-ulaval-red flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-pen-nib"></i>
                         </div>
-
-                        <!-- Grille de photos -->
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 py-2">
-                            <div class="md:col-span-4 space-y-1.5">
-                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                                    <a href="https://lh3.googleusercontent.com/d/11k8EhTo1ktfQFfe31t_78Gchvnoj_stW" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://lh3.googleusercontent.com/d/11k8EhTo1ktfQFfe31t_78Gchvnoj_stW" alt="Simon Langlois et le Grand chef Picard" class="w-full h-auto object-cover hover:opacity-95 transition"/>
-                                    </a>
-                                </div>
-                                <p class="text-xs text-slate-500 italic">Simon Langlois et le Grand chef Picard analysent la toponomie autochtone sur une carte de Vaugondy (1755). (Crédit photo : Constance Martel)</p>
-                            </div>
-                            <div class="md:col-span-8 space-y-1.5">
-                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                                    <a href="https://lh3.googleusercontent.com/d/1-bZFL4sYsut2h11vZmG3GAuUuS-ubDV9" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://lh3.googleusercontent.com/d/1-bZFL4sYsut2h11vZmG3GAuUuS-ubDV9" alt="Remise de la rame Onquata" class="w-full h-auto object-cover hover:opacity-95 transition"/>
-                                    </a>
-                                </div>
-                                <p class="text-xs text-slate-500 italic">Remise de la rame Onquata avec Émilie Godin-Morneau, Simon Langlois, Pierre Picard, Raphael Boney et Claude Picard. (Crédit photo : Constance Martel)</p>
-                            </div>
-                        </div>
-
-                        <div class="prose max-w-none text-slate-700 space-y-3 text-sm leading-relaxed">
-                            <p>
-                                Simon Langlois a été honoré par le Grand chef de la nation Wendat Pierre Picard lors d’une cérémonie de remise d’une rame traditionnelle Onquata – produite par le savoir-faire des artisans de Wendake – tenue le 28 septembre 2026, à la veille de la Journée nationale de réconciliation. <em>« La rame sert à remonter et à descendre avec force les rapides de la vie »</em> a déclaré le Grand chef en remerciant le professeur Langlois pour son généreux don d’une collection de cartes anciennes et de livres rares du XVIII<sup>e</sup> siècle se rapportant aux réalités autochtones. <em>« Cette donation va enrichir les archives de la nation Wendat »</em> a souligné Raphaël Boney, archiviste et diplômé du département de sociologie de l’Université Laval.
-                            </p>
-                            <p>
-                                Ce don important comprend des cartes anciennes du 18<sup>e</sup> siècle illustrant la toponomie autochtone de l’Amérique septentrionale à l’époque de la Nouvelle-France, établies notamment par Rigobert Bonne, Jacques-Nicolas Bellin, Guillaume Delisle et Robert Vaugondy. Plusieurs de ces cartes ont illustré des ouvrages historiques majeurs, tels que <em>L’Histoire de la Nouvelle-France</em> de François-Xavier Charlevoix (1744) et <em>L’Histoire philosophique et politique des établissements et du commerce dans les deux Indes</em> (1781) de l’abbé Guillaume-T.-F. Prévost.
-                            </p>
-                            <p>
-                                Bon nombre des livres rares comportent des références précieuses à la langue, aux mœurs et aux coutumes des Hurons, incluant une édition originale du <em>Mémoire de l’Amérique septentrionale</em> du baron De Lahontan, ainsi que des travaux de Claude-François Lambert et de Voltaire. Ces documents conservés aux Archives de la nation Wendat à Wendake constituent des sources inestimables pour l'histoire et le patrimoine de cette nation.
-                            </p>
-                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif">En tant qu’auteur ou co-auteur</h3>
                     </div>
 
-                    <!-- Article 2: Société des Dix -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
-                            <div>
-                                <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">2026</span>
-                                <h4 class="text-lg font-bold text-slate-900 academic-serif mt-1">SOCIÉTÉ DES DIX</h4>
+
+
+         
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2027</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/livres/sociologie-et-savoirs-fondes" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Sociologie et savoirs fondés <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Presses de l'Université Laval, 2027, 252 p.</p>
                             </div>
-                            <span class="text-xs text-slate-500 font-medium bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">Transition académique</span>
                         </div>
 
-                        <div class="prose max-w-none text-slate-700 space-y-3 text-sm leading-relaxed">
-                            <p>
-                                Je ne suis plus membre de la Société des Dix depuis 2026 et je suis désormais « membre émérite ». Une nouvelle génération de membres y prend place. Les <a href="https://societedesdix.com/" target="_blank" rel="noopener noreferrer" class="text-ulaval-red font-semibold hover:underline">Cahiers des Dix</a> seront désormais publiés par les Presses de l’Université Laval à partir de 2027.
-                            </p>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2018</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.septentrion.qc.ca/catalogue/refondations-nationales-au-canada-et-au-quebec" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Refondations nationales au Canada et au Québec <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Septentrion, 2018 [ISBN 918-2-89791-011-2]</p>
+                            </div>
+                        </div>
+
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2016</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://delbussoediteur.ca/publications/le-quebec-change/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Le Québec change <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, De Busso, 2016, 306 p. [ISBN 978-2-924719-05-3]</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <a href="http://delbussoediteur.ca/wp-content/uploads/Le-Quebec-change-extrait.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ulaval-red hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-file-pdf"></i> Télécharger l'extrait
+                                </a>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2012</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2025/05/nb-intentions.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Intentions d’auteurs sur le Québec, le Canada et les sciences sociales <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Québec, Nota Bene, 2012, 385 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2005</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://simonlangloissociologue.wordpress.com/wp-content/uploads/2021/06/consommer-en-france-simon-langlois_pdf-1.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Consommer en France. Cinquante ans de travaux scientifiques du Crédoc <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">La tour d’Aigues, L’Aube, 2005, 371 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2005</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.mqup.ca/recent-social-trends-in-canada--1960-2000-products-9780773529557.php" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Recent Social Trends in Canada 1960-2000 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Lance W. Roberts, Rodney A. Clifton, Barry Ferguson et Karen M. Kampen. Montréal, McGill-Queen’s University Press, 2005.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">2002</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.erudit.org/fr/revues/ps/2003-v22-n1-ps521/006582ar.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Les raisons fortes. Nature et signification de l’appui et la souveraineté du Québec <i class="fa-solid fa-file-pdf text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Gilles Gagné. Montréal, Les Presses de l’Université de Montréal, 2002.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">1990</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://ulaval.on.worldcat.org/search?queryString=La+soci%C3%A9t%C3%A9+qu%C3%A9b%C3%A9coise+en+tendances#/oclc/4669421457" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        La société québécoise en tendances, 1960-1990 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Jean-Paul Baillargeon, Gary Caldwell, Guy Fréchet, Madeleine Gauthier et Jean-Pierre Simard. Québec, IQRC, 1990, 667 p.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-ulaval-red bg-red-50 px-2.5 py-0.5 rounded">1991</span>
+                                    <i class="fa-solid fa-book text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="http://www.mqup.ca/recent-social-trends-in-quebec--1960-1990-products-9780773508798.php?page_id=73&" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Recent Social Trends in Québec, 1960-1990 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Avec Jean-Paul Baillargeon, Gary Caldwell, Guy Fréchet, Madeleine Gauthier et Jean-Pierre Simard. Montréal, McGill-Queen’s University Press et Frankfurt, Campus Verlag, 1991, 607 p.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-center space-x-3 pb-2 border-b border-slate-200">
+                        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 academic-serif">En tant qu’éditeur ou co-éditeur</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2013</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/livres/sociologie-du-quebec-en-mutation-aux-origines-de-la-revolution-tranquille" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        [Jean-Charles Falardeau] Sociologie du Québec en mutation. Aux origines de la Révolution tranquille <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Introduction et choix de textes par Simon Langlois et Robert Leroux. Québec, PUL, 2013.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2004</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.pulaval.com/produit/aspects-de-la-nouvelle-francophonie-canadienne" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Aspects de la nouvelle francophonie canadienne <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Sous la direction de Simon Langlois et Jocelyn Létourneau. Québec, PUL, 2004.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">2003</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://groupenotabene.com/publication/briser-les-solitudes-les-francophonies-canadiennes-et-quebecoises/" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Briser les solitudes. Les francophonies canadiennes et québécoise <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Sous la direction de Simon Langlois et Jean-Louis Roy. Québec, Nota Bene, 2003.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">1994</span>
+                                    <i class="fa-solid fa-bookmark text-slate-300"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 academic-serif leading-snug">
+                                    <a href="https://www.jstor.org/stable/j.ctt7zqn5" target="_blank" rel="noopener noreferrer" class="hover:text-ulaval-red transition flex items-center gap-1.5">
+                                        Convergence or Divergence ? Comparing Recent Social Trends in Industrialized Societies <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                </h4>
+                                <p class="text-xs text-slate-600">Ed. avec Theodore Caplow, Wolfgang Glatzer et Henri Mendras. Montréal, McGill-Queen’s University Press et Frankfurt, Campus Verlag, 1994.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -281,10 +449,6 @@
         }
 
         function closeDropdownMenu() {
-            if (isDesktopDevice()) {
-                openDropdownMenu();
-                return;
-            }
             if (dropdownMenu) {
                 dropdownMenu.classList.add('hidden');
                 dropdownMenu.classList.remove('flex');
@@ -295,10 +459,6 @@
 
         function toggleDropdownMenu() {
             if (!dropdownMenu) return;
-            if (isDesktopDevice()) {
-                openDropdownMenu();
-                return;
-            }
             const isHidden = dropdownMenu.classList.contains('hidden');
             if (isHidden) {
                 openDropdownMenu();
@@ -310,28 +470,12 @@
         if (menuToggleBtn) {
             menuToggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (isDesktopDevice()) {
-                    openDropdownMenu();
-                    return;
-                }
                 toggleDropdownMenu();
             });
         }
 
         document.addEventListener('click', (e) => {
-            if (isDesktopDevice()) {
-                openDropdownMenu();
-                return;
-            }
             if (menuWrapper && !menuWrapper.contains(e.target)) {
-                closeDropdownMenu();
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (isDesktopDevice()) {
-                openDropdownMenu();
-            } else {
                 closeDropdownMenu();
             }
         });
@@ -399,7 +543,7 @@
                     sidebarCounter.textContent = count;
                 }
             }
-            switchTab('nouvelles');
+            switchTab('livres');
             if (isDesktopDevice()) {
                 openDropdownMenu();
             } else {
@@ -504,7 +648,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Nouvelles');
+            logPageVisit('Livres');
         });
     </script>
 </body>
